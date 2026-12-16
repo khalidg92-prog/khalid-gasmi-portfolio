@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHALID GASMI | خاليد كاسمي — Inventor & Full-Stack AI Architect</title>
+
+    <!-- Google Fonts: Cairo & IBM Plex Sans Arabic (Arabic) + Space Grotesk & JetBrains Mono (English/Tech) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0E17',
+                        slateCard: '#111827',
+                        cyberCyan: '#00F0FF',
+                        amberGold: '#FFB800',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        arabic: ['IBM Plex Sans Arabic', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-obsidian: #0A0E17;
+            --accent-cyan: #00F0FF;
+            --accent-amber: #FFB800;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: #F3F4F6;
+            overflow-x: hidden;
+            transition: font-family 0.2s ease;
+        }
+
+        html[dir="rtl"] body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+        html[dir="rtl"] h1,
+        html[dir="rtl"] h2,
+        html[dir="rtl"] h3,
+        html[dir="rtl"] .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html[dir="ltr"] body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        html[dir="ltr"] h1,
+        html[dir="ltr"] h2,
+        html[dir="ltr"] h3,
+        html[dir="ltr"] .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .tech-mono {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Subtle Futuristic Circuit Grid Background */
+        .circuit-grid {
+            background-color: #0A0E17;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(255, 184, 0, 0.07) 0%, transparent 42%),
+                linear-gradient(to right, rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(0, 240, 255, 0.42);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px -12px rgba(0, 240, 255, 0.16);
+        }
+
+        .glass-panel.amber-hover:hover {
+            border-color: rgba(255, 184, 0, 0.48);
+            box-shadow: 0 16px 36px -12px rgba(255, 184, 0, 0.18);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0E17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F0FF;
+        }
+
+        /* Modal Transitions */
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-box {
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-overlay.open .modal-box {
+            transform: scale(1) translateY(0);
+        }
+    </style>
+</head>
+<body class="circuit-grid antialiased selection:bg-cyberCyan selection:text-obsidian">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-box" class="fixed bottom-5 left-5 right-5 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0A0E17]/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#top" class="flex items-center gap-3 group shrink-0">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyberCyan/20 to-amberGold/20 border border-cyberCyan/45 flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.15)] group-hover:border-cyberCyan transition-all">
+                    <i class="fa-solid fa-microchip text-cyberCyan text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="tech-mono font-bold text-sm sm:text-base text-white tracking-wider">KG <span class="text-cyberCyan">//</span> KHALID GASMI</span>
+                    <span id="nav-sub-brand" class="text-[11px] text-amberGold font-semibold">خاليد كاسمي • الدوحة، قطر</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                <a href="#about" data-i18n="navAbout" class="hover:text-cyberCyan transition-colors">نبذة هندسية</a>
+                <a href="#skills" data-i18n="navSkills" class="hover:text-cyberCyan transition-colors">المهارات والمسارات</a>
+                <a href="#projects" data-i18n="navProjects" class="hover:text-cyberCyan transition-colors">الابتكارات والمشاريع</a>
+                <a href="#contact" data-i18n="navContact" class="hover:text-amberGold transition-colors">تواصل مباشر</a>
+            </nav>
+
+            <!-- Instant Language Switcher & Mobile Menu -->
+            <div class="flex items-center gap-2.5">
+                <button id="lang-toggle-btn" onclick="toggleLanguage()" aria-label="Switch Language" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyberCyan/15 to-amberGold/15 hover:from-cyberCyan hover:to-cyberCyan text-cyberCyan hover:text-obsidian border border-cyberCyan/50 font-bold text-sm transition-all duration-300 flex items-center gap-2 shadow-[0_0_18px_rgba(0,240,255,0.18)]">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="lang-btn-label" class="tech-mono font-bold">EN</span>
+                </button>
+
+                <button id="mobile-nav-btn" aria-label="Menu" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-cyberCyan">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-nav-menu" class="hidden md:hidden border-t border-white/10 bg-[#0A0E17]/95 px-4 py-4 space-y-2">
+            <a href="#about" data-i18n="navAbout" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200 font-semibold">نبذة هندسية</a>
+            <a href="#skills" data-i18n="navSkills" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200 font-semibold">المهارات والمسارات</a>
+            <a href="#projects" data-i18n="navProjects" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200 font-semibold">الابتكارات والمشاريع</a>
+            <a href="#contact" data-i18n="navContact" class="mobile-link block py-2.5 px-3 rounded-xl bg-cyberCyan/10 text-cyberCyan font-bold">تواصل مباشر</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="top" class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Main Hero Copy -->
+                <div id="about" class="lg:col-span-7 space-y-6">
+                    <!-- Location & Status Badge -->
+                    <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/90 border border-white/10 text-xs sm:text-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyberCyan opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyberCyan"></span>
+                        </span>
+                        <span data-i18n="heroBadgeLocation" class="text-amberGold font-bold">الدوحة، قطر</span>
+                        <span class="text-slate-600">|</span>
+                        <span data-i18n="heroBadgeRole" class="text-cyberCyan font-semibold">مختبر البحث والتطوير والأنظمة الذكية</span>
+                    </div>
+
+                    <!-- Primary Bilingual Title -->
+                    <div class="space-y-3">
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                            <span class="bg-gradient-to-r from-cyberCyan via-sky-300 to-amberGold bg-clip-text text-transparent">KHALID GASMI</span>
+                            <span class="text-slate-500 mx-1">|</span>
+                            <span class="text-white">خاليد كاسمي</span>
+                        </h1>
+                        <h2 data-i18n="heroSubtitle" class="text-lg sm:text-2xl font-heading font-bold text-slate-200 leading-relaxed">
+                            مخترع ومهندس أنظمة مدمجة ومعماري برمجيات الذكاء الاصطناعي المتكاملة في قطر
+                        </h2>
+                    </div>
+
+                    <!-- Executive Bio -->
+                    <p data-i18n="heroBio" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        أجمع بين هندسة العتاد الصلب وأنظمة الاستشعار الفيزيائية المبتكرة (Hardware & Embedded IoT) وبين تطوير المنصات السحابية وتطبيقات الجوال ووكلاء الذكاء الاصطناعي المستقلين (Full-Stack AI Architecture) لبناء حلول عملية عالية الاعتمادية.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#projects" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-cyberCyan to-sky-400 text-obsidian font-heading font-extrabold text-sm sm:text-base shadow-[0_10px_30px_-8px_rgba(0,240,255,0.45)] hover:brightness-110 transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span data-i18n="ctaExplore">استكشف الابتكارات والمشاريع</span>
+                        </a>
+
+                        <a href="#contact" class="px-7 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-white border border-amberGold/45 hover:border-amberGold font-heading font-bold text-sm sm:text-base transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-paper-plane text-amberGold"></i>
+                            <span data-i18n="ctaContact">تواصل معي</span>
+                        </a>
+                    </div>
+
+                    <!-- Key Metrics Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                        <div class="glass-panel rounded-2xl p-4 border-r-2 border-r-amberGold">
+                            <div class="tech-mono text-xl font-bold text-amberGold">06+</div>
+                            <div data-i18n="stat1" class="text-xs sm:text-sm text-slate-300 font-semibold mt-1">اختراعات عتاد وأنظمة استشعار</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 border-r-2 border-r-cyberCyan">
+                            <div class="tech-mono text-xl font-bold text-cyberCyan">14+</div>
+                            <div data-i18n="stat2" class="text-xs sm:text-sm text-slate-300 font-semibold mt-1">ابتكارات، منصات، ودراسات R&D</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 border-r-2 border-r-purple-400">
+                            <div class="tech-mono text-xl font-bold text-purple-400">2026–2030</div>
+                            <div data-i18n="stat3" class="text-xs sm:text-sm text-slate-300 font-semibold mt-1">أبحاث ودراسات مستقبلية — قطر</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Visual System Telemetry Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-cyberCyan/30 relative overflow-hidden">
+                        <div class="absolute -top-16 -left-16 w-44 h-44 bg-cyberCyan/15 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-16 -right-16 w-44 h-44 bg-amberGold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <!-- Terminal Header -->
+                        <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10" dir="ltr">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amberGold"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            </div>
+                            <span class="tech-mono text-xs text-cyberCyan">KG_CORE_ARCHITECTURE.SYS</span>
+                        </div>
+
+                        <!-- Dual-Track Architecture Diagram -->
+                        <div class="space-y-4 relative z-10">
+                            <div class="p-4 rounded-2xl bg-[#0A0E17]/85 border border-amberGold/35">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span data-i18n="cardTrack1Title" class="text-sm font-bold text-amberGold">المسار الأول: الاختراعات والأنظمة المدمجة</span>
+                                    <i class="fa-solid fa-microchip text-amberGold"></i>
+                                </div>
+                                <p data-i18n="cardTrack1Desc" class="text-xs text-slate-300 leading-relaxed">
+                                    الاستشعار الحراري الكمي، أنظمة السلامة بالموجات فوق الصوتية، واتصالات الطوارئ الهجينة خارج الشبكة (LoRa).
+                                </p>
+                            </div>
+
+                            <div class="flex items-center justify-center gap-3 text-xs text-slate-400">
+                                <span class="h-px flex-1 bg-gradient-to-r from-transparent via-amberGold/50 to-transparent"></span>
+                                <span class="tech-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-white">SILICON ↔ CLOUD</span>
+                                <span class="h-px flex-1 bg-gradient-to-r from-transparent via-cyberCyan/50 to-transparent"></span>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#0A0E17]/85 border border-cyberCyan/35">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span data-i18n="cardTrack2Title" class="text-sm font-bold text-cyberCyan">المسار الثاني: هندسة البرمجيات ووكلاء AI</span>
+                                    <i class="fa-solid fa-brain text-cyberCyan"></i>
+                                </div>
+                                <p data-i18n="cardTrack2Desc" class="text-xs text-slate-300 leading-relaxed">
+                                    تشخيص السيارات الذكي OBD-II، منظومات العقارات والتجارة الإلكترونية (Next.js / Flutter)، وأتمتة وكلاء الذكاء الاصطناعي.
+                                </p>
+                            </div>
+
+                            <div class="pt-3 flex items-center justify-between text-[11px] text-slate-400" dir="ltr">
+                                <span class="tech-mono text-emerald-400 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    ONLINE // DOHA, QATAR
+                                </span>
+                                <span class="tech-mono">25.2854° N, 51.5310° E</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SKILLS & DOMAINS MATRIX (TWO CLEAR TRACKS) -->
+    <section id="skills" class="py-20 border-t border-white/10 bg-[#070A11]/75">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="tech-mono text-xs font-semibold text-cyberCyan uppercase tracking-widest block mb-2">// DUAL_DOMAIN_CAPABILITIES</span>
+                <h2 data-i18n="skillsHeading" class="text-3xl sm:text-4xl font-black text-white">
+                    مصفوفة المهارات والتخصصات الهندسية
+                </h2>
+                <p data-i18n="skillsSub" class="text-slate-400 mt-3 text-sm sm:text-base">
+                    تكامل هندسي يجمع بين تصميم الدوائر الإلكترونية والمستشعرات الفيزيائية وبين تطوير المنصات السحابية وأنظمة الذكاء الاصطناعي.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Track 1: Hardware & Inventions -->
+                <div class="glass-panel amber-hover rounded-3xl p-7 sm:p-8 border-t-4 border-t-amberGold flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-amberGold/15 border border-amberGold/35 flex items-center justify-center text-amberGold text-2xl">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <span class="tech-mono text-xs px-3 py-1 rounded-full bg-amberGold/10 text-amberGold border border-amberGold/30">TRACK 01 // HARDWARE</span>
+                        </div>
+
+                        <h3 data-i18n="trackHardwareTitle" class="text-2xl font-heading font-extrabold text-white mb-2">
+                            العتاد الصلب والابتكارات الهندسية
+                        </h3>
+                        <p data-i18n="trackHardwareDesc" class="text-sm text-slate-300 leading-relaxed mb-6">
+                            تصميم النماذج الأولية الوظيفية، هندسة المستشعرات المتقدمة، وأنظمة الاتصالات المدمجة المستقلة عن الشبكات.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" dir="ltr">
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-amberGold/20 flex items-center gap-3">
+                                <i class="fa-solid fa-memory text-amberGold text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">ESP32 & Raspberry Pi</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-amberGold/20 flex items-center gap-3">
+                                <i class="fa-solid fa-wave-square text-amberGold text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">Ultrasonic & Quantum Thermal Sensing</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-amberGold/20 flex items-center gap-3">
+                                <i class="fa-solid fa-tower-broadcast text-amberGold text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">Off-Grid LoRa & RF Comms</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-amberGold/20 flex items-center gap-3">
+                                <i class="fa-solid fa-car-battery text-amberGold text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">OBD-II Automotive Telemetry</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-amberGold/20 flex items-center gap-3 sm:col-span-2">
+                                <i class="fa-solid fa-bolt text-amberGold text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">PCB Prototyping & Power Regulation (LM2596 / TP4056)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track 2: Software & AI Engineering -->
+                <div class="glass-panel rounded-3xl p-7 sm:p-8 border-t-4 border-t-cyberCyan flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-cyberCyan/15 border border-cyberCyan/35 flex items-center justify-center text-cyberCyan text-2xl">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <span class="tech-mono text-xs px-3 py-1 rounded-full bg-cyberCyan/10 text-cyberCyan border border-cyberCyan/30">TRACK 02 // SOFTWARE & AI</span>
+                        </div>
+
+                        <h3 data-i18n="trackSoftwareTitle" class="text-2xl font-heading font-extrabold text-white mb-2">
+                            هندسة البرمجيات والذكاء الاصطناعي
+                        </h3>
+                        <p data-i18n="trackSoftwareDesc" class="text-sm text-slate-300 leading-relaxed mb-6">
+                            بناء منصات الويب وتطبيقات الجوال المتكاملة، وتصميم وكلاء الذكاء الاصطناعي وأنظمة الأتمتة السحابية.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" dir="ltr">
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-cyberCyan/20 flex items-center gap-3">
+                                <i class="fa-brands fa-react text-cyberCyan text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">Next.js, React & TypeScript</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-cyberCyan/20 flex items-center gap-3">
+                                <i class="fa-solid fa-mobile-screen text-cyberCyan text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">Flutter (Android & iOS)</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-cyberCyan/20 flex items-center gap-3">
+                                <i class="fa-solid fa-database text-cyberCyan text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">Supabase, PostgreSQL & Vercel</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-cyberCyan/20 flex items-center gap-3">
+                                <i class="fa-solid fa-robot text-cyberCyan text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">AI Agents & Workflow Automation</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-cyberCyan/20 flex items-center gap-3 sm:col-span-2">
+                                <i class="fa-brands fa-whatsapp text-cyberCyan text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">Bilingual Web/E-Commerce & WhatsApp Cloud API</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FILTERABLE PORTFOLIO PROJECTS GRID -->
+    <section id="projects" class="py-20 border-t border-white/10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Header & Filter Controls -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="tech-mono text-xs font-semibold text-amberGold uppercase tracking-widest block mb-2">// INNOVATIONS_SYSTEMS_AND_FUTURE_R&D</span>
+                    <h2 data-i18n="projectsHeading" class="text-3xl sm:text-4xl font-black text-white">
+                        الاختراعات السابقة، المنصات، والدراسات المستقبلية
+                    </h2>
+                    <p data-i18n="projectsSub" class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+                        اضغط على أي بطاقة لاستعراض ورقة المواصفات الهندسية والبنية المعمارية والتقنية الكاملة.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons (4 Tracks) -->
+                <div class="flex flex-wrap gap-2 bg-slate-900/90 p-2 rounded-2xl border border-white/10">
+                    <button onclick="setProjectFilter('all')" id="filter-btn-all" class="filter-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyberCyan text-obsidian shadow-md">
+                        <span data-i18n="filterAll">الكل (14)</span>
+                    </button>
+                    <button onclick="setProjectFilter('hardware')" id="filter-btn-hardware" class="filter-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-amberGold">
+                        <i class="fa-solid fa-microchip mx-1 text-amberGold"></i>
+                        <span data-i18n="filterHardware">الاختراعات والعتاد (6)</span>
+                    </button>
+                    <button onclick="setProjectFilter('software')" id="filter-btn-software" class="filter-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-cyberCyan">
+                        <i class="fa-solid fa-code mx-1 text-cyberCyan"></i>
+                        <span data-i18n="filterSoftware">البرمجيات ووكلاء AI (4)</span>
+                    </button>
+                    <button onclick="setProjectFilter('future')" id="filter-btn-future" class="filter-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-purple-400">
+                        <i class="fa-solid fa-atom mx-1 text-purple-400"></i>
+                        <span data-i18n="filterFuture">الدراسات المستقبلية (4)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Projects Cards Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+        </div>
+    </section>
+
+    <!-- 4.5. R&D EVOLUTION TIMELINE SECTION -->
+    <section id="timeline" class="py-20 border-t border-white/10 bg-[#060911]/90 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="tech-mono text-xs font-semibold text-purple-400 uppercase tracking-widest block mb-2">// ENGINEERING_EVOLUTION_TIMELINE</span>
+                <h2 data-i18n="timelineHeading" class="text-3xl sm:text-4xl font-black text-white">
+                    مسار التطور الهندسي والابتكار
+                </h2>
+                <p data-i18n="timelineSub" class="text-slate-400 mt-3 text-sm sm:text-base">
+                    رحلة متواصلة من تجارب الإلكترونيات التناظرية والنماذج المادية إلى هندسة الذكاء الاصطناعي وأبحاث الاستشعار المتقدمة.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Phase 1 -->
+                <div class="glass-panel amber-hover rounded-3xl p-6 border-t-4 border-t-amberGold relative">
+                    <span class="tech-mono text-xs font-bold text-amberGold bg-amberGold/10 px-3 py-1 rounded-full border border-amberGold/30">PHASE 01</span>
+                    <h3 data-i18n="tl1Title" class="text-lg font-heading font-extrabold text-white mt-4 mb-2">
+                        الإلكترونيات التناظرية والهندسة العكسية
+                    </h3>
+                    <p data-i18n="tl1Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        تصميم دوائر الترددات اللاسلكية RF، إعادة توظيف المكونات الإلكترونية الدقيقة، وبناء أنظمة اتصالات هجينة تعمل خارج الشبكة.
+                    </p>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="glass-panel amber-hover rounded-3xl p-6 border-t-4 border-t-orange-400 relative">
+                    <span class="tech-mono text-xs font-bold text-orange-400 bg-orange-400/10 px-3 py-1 rounded-full border border-orange-400/30">PHASE 02</span>
+                    <h3 data-i18n="tl2Title" class="text-lg font-heading font-extrabold text-white mt-4 mb-2">
+                        الأنظمة المدمجة والاستشعار الفيزيائي
+                    </h3>
+                    <p data-i18n="tl2Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        تطوير السترة الذكية بالموجات فوق الصوتية، العوامات البحرية، وابتكار الميكروفون الحراري الكمي للإنقاذ بدون الاعتماد على AI.
+                    </p>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="glass-panel rounded-3xl p-6 border-t-4 border-t-cyberCyan relative">
+                    <span class="tech-mono text-xs font-bold text-cyberCyan bg-cyberCyan/10 px-3 py-1 rounded-full border border-cyberCyan/30">PHASE 03</span>
+                    <h3 data-i18n="tl3Title" class="text-lg font-heading font-extrabold text-white mt-4 mb-2">
+                        البرمجيات السحابية ووكلاء الذكاء الاصطناعي
+                    </h3>
+                    <p data-i18n="tl3Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        إطلاق منصة ريتشي كار لتشخيص OBD-II، منظومات العقارات والتجارة الإلكترونية، ووكلاء الأتمتة المستقلين.
+                    </p>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="glass-panel rounded-3xl p-6 border-t-4 border-t-purple-500 relative">
+                    <span class="tech-mono text-xs font-bold text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/30">2026 – 2030</span>
+                    <h3 data-i18n="tl4Title" class="text-lg font-heading font-extrabold text-white mt-4 mb-2">
+                        الدراسات المستقبلية والذكاء على الحافة
+                    </h3>
+                    <p data-i18n="tl4Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        أبحاث مصفوفات الإنقاذ الحراري تحت الأنقاض، الواجهات العصبية التكيفية، وشبكات الاستشعار الشمسية المستقلة في قطر.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE CONTACT & QUICK-CONNECT SECTION -->
+    <section id="contact" class="py-20 border-t border-white/10 bg-[#070A11]/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Direct Quick-Connect Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="tech-mono text-xs text-cyberCyan font-semibold">// DIRECT_CONNECT_PROTOCOL</span>
+                        <h2 data-i18n="contactHeading" class="text-3xl sm:text-4xl font-black text-white mt-2">
+                            تواصل مباشر وسريع
+                        </h2>
+                        <p data-i18n="contactSub" class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+                            متاح للتعاون في مشاريع الابتكار الهندسي، تطوير الأنظمة الذكية، والاستشارات التقنية في قطر والمنطقة.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel rounded-3xl p-6 space-y-4 border-cyberCyan/25">
+                        <!-- Email One-Click Copy -->
+                        <div class="p-4 rounded-2xl bg-[#0A0E17]/85 border border-white/10 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-11 h-11 rounded-xl bg-cyberCyan/10 text-cyberCyan flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope text-lg"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span data-i18n="labelEmail" class="text-xs text-slate-400 block">البريد الإلكتروني</span>
+                                    <a href="mailto:Khalidg92@gmail.com" class="tech-mono text-sm text-white hover:text-cyberCyan transition-colors truncate block">Khalidg92@gmail.com</a>
+                                </div>
+                            </div>
+                            <button onclick="copyValue('Khalidg92@gmail.com', 'email')" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-cyberCyan hover:text-obsidian text-slate-300 text-xs font-bold transition-all shrink-0 flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span data-i18n="btnCopy">نسخ</span>
+                            </button>
+                        </div>
+
+                        <!-- Primary Phone / WhatsApp (+974 71515201) -->
+                        <div class="p-4 rounded-2xl bg-[#0A0E17]/85 border border-white/10 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span data-i18n="labelPhone1" class="text-xs text-slate-400 block">واتساب والاتصال المباشر</span>
+                                    <a href="https://wa.me/97471515201" target="_blank" rel="noopener noreferrer" class="tech-mono text-sm text-white hover:text-emerald-400 transition-colors block">+974 71515201</a>
+                                </div>
+                            </div>
+                            <button onclick="copyValue('+974 71515201', 'phone')" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-500 hover:text-obsidian text-slate-300 text-xs font-bold transition-all shrink-0 flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span data-i18n="btnCopy">نسخ</span>
+                            </button>
+                        </div>
+
+                        <!-- Secondary Phone (+974 51509966) -->
+                        <div class="p-4 rounded-2xl bg-[#0A0E17]/85 border border-white/10 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-11 h-11 rounded-xl bg-amberGold/10 text-amberGold flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone text-base"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span data-i18n="labelPhone2" class="text-xs text-slate-400 block">رقم إضافي (قطر)</span>
+                                    <a href="tel:+97451509966" class="tech-mono text-sm text-white hover:text-amberGold transition-colors block">+974 51509966</a>
+                                </div>
+                            </div>
+                            <button onclick="copyValue('+974 51509966', 'phone')" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-amberGold hover:text-obsidian text-slate-300 text-xs font-bold transition-all shrink-0 flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span data-i18n="btnCopy">نسخ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Bilingual Message Composer -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="tech-mono text-xs text-amberGold font-semibold">// LIVE_MESSAGE_DISPATCHER</span>
+                            <h3 data-i18n="composerHeading" class="text-2xl font-heading font-extrabold text-white mt-1">
+                                منشئ الرسائل الفوري
+                            </h3>
+                        </div>
+                        <span id="composer-lang-badge" class="tech-mono text-xs px-3 py-1 rounded-full bg-cyberCyan/10 text-cyberCyan border border-cyberCyan/30">MODE: AR</span>
+                    </div>
+
+                    <form onsubmit="event.preventDefault();" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label data-i18n="formNameLabel" class="block text-xs font-semibold text-slate-300 mb-2">الاسم الكامل / الجهة</label>
+                                <input type="text" id="input-name" class="w-full px-4 py-3 rounded-xl bg-[#0A0E17]/90 border border-white/10 focus:border-cyberCyan focus:outline-none text-sm text-white placeholder-slate-500">
+                            </div>
+                            <div>
+                                <label data-i18n="formTopicLabel" class="block text-xs font-semibold text-slate-300 mb-2">مجال التعاون</label>
+                                <select id="input-topic" class="w-full px-4 py-3 rounded-xl bg-[#0A0E17]/90 border border-white/10 focus:border-cyberCyan focus:outline-none text-sm text-white">
+                                    <!-- Populated dynamically per language -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label data-i18n="formMsgLabel" class="block text-xs font-semibold text-slate-300 mb-2">تفاصيل الرسالة</label>
+                            <textarea id="input-message" rows="4" class="w-full px-4 py-3 rounded-xl bg-[#0A0E17]/90 border border-white/10 focus:border-cyberCyan focus:outline-none text-sm text-white placeholder-slate-500 resize-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <button type="button" onclick="sendPreparedMessage('whatsapp')" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-obsidian font-heading font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span data-i18n="btnSendWhatsApp">إرسال عبر واتساب</span>
+                            </button>
+                            <button type="button" onclick="sendPreparedMessage('email')" class="w-full py-3.5 px-5 rounded-xl bg-cyberCyan/15 hover:bg-cyberCyan text-cyberCyan hover:text-obsidian border border-cyberCyan/40 font-heading font-extrabold text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span data-i18n="btnSendEmail">إرسال عبر البريد الإلكتروني</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#06090F] py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="tech-mono font-bold text-white">KHALID GASMI</span>
+                <span>|</span>
+                <span class="font-bold text-cyberCyan">خاليد كاسمي</span>
+                <span data-i18n="footerRights">— جميع الحقوق محفوظة © 2026</span>
+            </div>
+            <div class="tech-mono text-slate-500">
+                DOHA, QATAR // HARDWARE & AI SYSTEMS
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Project Details Modal -->
+    <div id="project-modal" class="modal-overlay fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="modal-box glass-panel border-cyberCyan/40 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+            <button id="modal-close-btn" onclick="closeModal()" aria-label="Close" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 border border-white/10 flex items-center justify-center transition-all mb-4">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="modal-dynamic-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Complete Bilingual Dictionary (Arabic & English)
+        const i18n = {
+            ar: {
+                subBrand: 'خاليد كاسمي • الدوحة، قطر',
+                toggleBtn: 'EN',
+                navAbout: 'نبذة هندسية',
+                navSkills: 'المهارات والمسارات',
+                navProjects: 'الاختراعات والدراسات',
+                navContact: 'تواصل مباشر',
+                heroBadgeLocation: 'الدوحة، قطر',
+                heroBadgeRole: 'مختبر البحث والتطوير والأنظمة الذكية',
+                heroSubtitle: 'مخترع ومهندس أنظمة مدمجة ومعماري برمجيات الذكاء الاصطناعي المتكاملة في قطر',
+                heroBio: 'أجمع بين هندسة العتاد الصلب وأنظمة الاستشعار الفيزيائية المبتكرة (Hardware & Embedded IoT) وبين تطوير المنصات السحابية وتطبيقات الجوال ووكلاء الذكاء الاصطناعي المستقلين (Full-Stack AI Architecture) لبناء حلول عملية عالية الاعتمادية.',
+                ctaExplore: 'استكشف الاختراعات والدراسات',
+                ctaContact: 'تواصل معي',
+                stat1: 'اختراعات عتاد وأنظمة استشعار',
+                stat2: 'ابتكارات، منصات، ودراسات R&D',
+                stat3: 'أبحاث ودراسات مستقبلية — قطر',
+                cardTrack1Title: 'المسار الأول: الاختراعات والأنظمة المدمجة',
+                cardTrack1Desc: 'الاستشعار الحراري الكمي، أنظمة السلامة بالموجات فوق الصوتية، واتصالات الطوارئ الهجينة خارج الشبكة (LoRa).',
+                cardTrack2Title: 'المسار الثاني: هندسة البرمجيات ووكلاء AI',
+                cardTrack2Desc: 'تشخيص السيارات الذكي OBD-II، منظومات العقارات والتجارة الإلكترونية (Next.js / Flutter)، وأتمتة وكلاء الذكاء الاصطناعي.',
+                skillsHeading: 'مصفوفة المهارات والتخصصات الهندسية',
+                skillsSub: 'تكامل هندسي يجمع بين تصميم الدوائر الإلكترونية والمستشعرات الفيزيائية وبين تطوير المنصات السحابية وأنظمة الذكاء الاصطناعي.',
+                trackHardwareTitle: 'العتاد الصلب والابتكارات الهندسية',
+                trackHardwareDesc: 'تصميم النماذج الأولية الوظيفية، هندسة المستشعرات المتقدمة، وأنظمة الاتصالات المدمجة المستقلة عن الشبكات.',
+                trackSoftwareTitle: 'هندسة البرمجيات والذكاء الاصطناعي',
+                trackSoftwareDesc: 'بناء منصات الويب وتطبيقات الجوال المتكاملة، وتصميم وكلاء الذكاء الاصطناعي وأنظمة الأتمتة السحابية.',
+                projectsHeading: 'الاختراعات السابقة، المنصات، والدراسات المستقبلية',
+                projectsSub: 'اضغط على أي بطاقة لاستعراض ورقة المواصفات الهندسية والبنية المعمارية والتقنية الكاملة.',
+                filterAll: 'الكل (14)',
+                filterHardware: 'الاختراعات والعتاد (6)',
+                filterSoftware: 'البرمجيات ووكلاء AI (4)',
+                filterFuture: 'الدراسات المستقبلية (4)',
+                timelineHeading: 'مسار التطور الهندسي والابتكار',
+                timelineSub: 'رحلة متواصلة من تجارب الإلكترونيات التناظرية والنماذج المادية إلى هندسة الذكاء الاصطناعي وأبحاث الاستشعار المتقدمة.',
+                tl1Title: 'الإلكترونيات التناظرية والهندسة العكسية',
+                tl1Desc: 'تصميم دوائر الترددات اللاسلكية RF، إعادة توظيف المكونات الإلكترونية الدقيقة، وبناء أنظمة اتصالات هجينة تعمل خارج الشبكة.',
+                tl2Title: 'الأنظمة المدمجة والاستشعار الفيزيائي',
+                tl2Desc: 'تطوير السترة الذكية بالموجات فوق الصوتية، العوامات البحرية، وابتكار الميكروفون الحراري الكمي للإنقاذ بدون الاعتماد على AI.',
+                tl3Title: 'البرمجيات السحابية ووكلاء الذكاء الاصطناعي',
+                tl3Desc: 'إطلاق منصة ريتشي كار لتشخيص OBD-II، منظومات العقارات والتجارة الإلكترونية، ووكلاء الأتمتة المستقلين.',
+                tl4Title: 'الدراسات المستقبلية والذكاء على الحافة',
+                tl4Desc: 'أبحاث مصفوفات الإنقاذ الحراري تحت الأنقاض، الواجهات العصبية التكيفية، وشبكات الاستشعار الشمسية المستقلة في قطر.',
+                viewDetails: 'عرض ورقة المواصفات',
+                modalArchTitle: 'البنية الهندسية والتقنية',
+                modalHighlightsTitle: 'أبرز المزايا والقدرات',
+                modalStackTitle: 'التقنيات والمكونات المستخدمة',
+                modalCta: 'اطلب عرضاً أو ناقش البحث',
+                modalClose: 'إغلاق',
+                contactHeading: 'تواصل مباشر وسريع',
+                contactSub: 'متاح للتعاون في مشاريع الابتكار الهندسي، تطوير الأنظمة الذكية، والاستشارات التقنية في قطر والمنطقة.',
+                labelEmail: 'البريد الإلكتروني',
+                labelPhone1: 'واتساب والاتصال المباشر',
+                labelPhone2: 'رقم إضافي (قطر)',
+                btnCopy: 'نسخ',
+                copiedToast: 'تم النسخ بنجاح:',
+                composerHeading: 'منشئ الرسائل الفوري',
+                formNameLabel: 'الاسم الكامل / الجهة',
+                formNamePlaceholder: 'مثال: م. أحمد المنصوري',
+                formTopicLabel: 'مجال التعاون',
+                formTopics: [
+                    'تطوير منصة برمجية أو تطبيق ذكي',
+                    'بناء وكلاء ذكاء اصطناعي وأتمتة (AI Agents)',
+                    'تصميم نموذج أولي أو ابتكار إلكتروني (Hardware / IoT)',
+                    'تعاون بحثي في الدراسات المستقبلية أو استشارة هندسية'
+                ],
+                formMsgLabel: 'تفاصيل الرسالة',
+                formMsgPlaceholder: 'اشرح باختصار فكرة مشروعك أو متطلباتك الهندسية...',
+                btnSendWhatsApp: 'إرسال عبر واتساب',
+                btnSendEmail: 'إرسال عبر البريد الإلكتروني',
+                validationToast: 'يرجى إدخال الاسم وتفاصيل الرسالة أولاً.',
+                dispatchWaToast: 'جاري فتح محادثة واتساب مع الرسالة الجاهزة...',
+                dispatchEmailToast: 'جاري فتح تطبيق البريد الإلكتروني...',
+                footerRights: '— جميع الحقوق محفوظة © 2026'
+            },
+            en: {
+                subBrand: 'KHALID GASMI • Doha, Qatar',
+                toggleBtn: 'عربي',
+                navAbout: 'About',
+                navSkills: 'Skills & Tracks',
+                navProjects: 'Inventions & Studies',
+                navContact: 'Contact',
+                heroBadgeLocation: 'Doha, Qatar',
+                heroBadgeRole: 'R&D Lab & Intelligent Systems Architecture',
+                heroSubtitle: 'Inventor, Embedded Systems Engineer, & Full-Stack AI Architect based in Qatar',
+                heroBio: 'Bridging physical hardware innovation and advanced sensing systems (Hardware & Embedded IoT) with scalable cloud platforms, mobile ecosystems, and autonomous AI agents (Full-Stack AI Architecture).',
+                ctaExplore: 'Explore Inventions & Studies',
+                ctaContact: 'Get in Touch',
+                stat1: 'Hardware & Sensing Inventions',
+                stat2: 'Inventions, Systems & R&D Studies',
+                stat3: '2026–2030 Frontier R&D — Qatar',
+                cardTrack1Title: 'Track 01: Hardware & Embedded Inventions',
+                cardTrack1Desc: 'Quantum thermal acoustic sensing, ultrasonic motorcycle safety wearables, and hybrid off-grid LoRa emergency comms.',
+                cardTrack2Title: 'Track 02: Full-Stack Software & AI Agents',
+                cardTrack2Desc: 'OBD-II predictive vehicle diagnostics, real estate & e-commerce ecosystems (Next.js / Flutter), and AI workflow automation.',
+                skillsHeading: 'Skills & Engineering Domains Matrix',
+                skillsSub: 'End-to-end engineering spanning physical sensor circuitry, embedded microcontrollers, cloud architectures, and autonomous AI agents.',
+                trackHardwareTitle: 'Hardware & Inventions',
+                trackHardwareDesc: 'Functional 3D prototyping, physical acoustic/thermal sensing, automotive telemetry, and off-grid wireless communication.',
+                trackSoftwareTitle: 'Software & AI Engineering',
+                trackSoftwareDesc: 'Production bilingual web platforms, cross-platform mobile apps, autonomous AI agents, and cloud API orchestration.',
+                projectsHeading: 'Past Inventions, Deployed Systems & Future Studies',
+                projectsSub: 'Select any card to inspect its complete engineering datasheet, architecture, and hardware/software stack.',
+                filterAll: 'All (14)',
+                filterHardware: 'Past Inventions & Hardware (6)',
+                filterSoftware: 'Software & AI Systems (4)',
+                filterFuture: 'Future R&D & Studies (4)',
+                timelineHeading: 'R&D Evolution & Engineering Timeline',
+                timelineSub: 'A continuous progression from analog RF electronics and physical prototypes to AI engineering and frontier sensing studies.',
+                tl1Title: 'Analog Electronics & Reverse Engineering',
+                tl1Desc: 'Designing RF circuits, repurposing precision micro-components, and building resilient off-grid hybrid communication nodes.',
+                tl2Title: 'Embedded Systems & Physical Sensing',
+                tl2Desc: 'Developing ultrasonic safety wearables, autonomous marine buoys, and the AI-free Quantum Thermal Microphone.',
+                tl3Title: 'Cloud Platforms & Autonomous AI Agents',
+                tl3Desc: 'Launching Richie Car OBD-II diagnostics, enterprise real estate & e-commerce ecosystems, and autonomous AI workflows.',
+                tl4Title: 'Future R&D Studies & Edge Intelligence',
+                tl4Desc: 'Researching sub-rubble thermal rescue arrays, neuro-adaptive interfaces, and solar-LoRa environmental grids in Qatar.',
+                viewDetails: 'Open Technical Datasheet',
+                modalArchTitle: 'System Architecture & Engineering',
+                modalHighlightsTitle: 'Key Capabilities & Highlights',
+                modalStackTitle: 'Hardware, Software & Research Stack',
+                modalCta: 'Discuss This System / Study',
+                modalClose: 'Close',
+                contactHeading: 'Direct Quick-Connect',
+                contactSub: 'Available for hardware R&D collaborations, enterprise AI/software architecture, and technical consulting in Qatar and the GCC.',
+                labelEmail: 'Direct Email',
+                labelPhone1: 'WhatsApp & Direct Line',
+                labelPhone2: 'Secondary Line (Qatar)',
+                btnCopy: 'Copy',
+                copiedToast: 'Copied to clipboard:',
+                composerHeading: 'Live Bilingual Message Composer',
+                formNameLabel: 'Full Name / Organization',
+                formNamePlaceholder: 'e.g., Eng. Ahmed Al-Mansoori',
+                formTopicLabel: 'Collaboration Track',
+                formTopics: [
+                    'Full-Stack Web / Mobile Platform Development',
+                    'AI Agents & Workflow Automation',
+                    'Hardware Prototype / Embedded IoT Invention',
+                    'Future R&D Study Collaboration or Technical Consulting'
+                ],
+                formMsgLabel: 'Project Brief / Message',
+                formMsgPlaceholder: 'Briefly describe your project requirements or engineering inquiry...',
+                btnSendWhatsApp: 'Send via WhatsApp',
+                btnSendEmail: 'Send via Email',
+                validationToast: 'Please enter your name and message details first.',
+                dispatchWaToast: 'Opening WhatsApp with pre-filled message...',
+                dispatchEmailToast: 'Opening your default email client...',
+                footerRights: '— All Rights Reserved © 2026'
+            }
+        };
+
+        // Complete Bilingual Projects Dataset (14 Comprehensive Entries: 6 Hardware Inventions, 4 Software/AI, 4 Future Studies)
+        const projectsData = [
+            // === A. PAST INVENTIONS & HARDWARE PROTOTYPES (6) ===
+            {
+                id: 'quantum-thermal',
+                track: 'hardware',
+                icon: 'fa-wave-square',
+                badge: { ar: 'اختراع مسجل المفهوم • بدون AI', en: 'Past Invention • AI-Free Physics' },
+                status: { ar: 'مفهوم جائزة الأمير نايف للأمن العربي 2026', en: 'Prince Naif Security Award 2026 Concept' },
+                title: {
+                    ar: 'الميكروفون الحراري الكمي',
+                    en: 'Quantum Thermal Microphone'
+                },
+                shortDesc: {
+                    ar: 'نظام استشعار صوتي-حراري فيزيائي خالص يلتقط التغيرات الحرارية الدقيقة للموجات الصوتية عبر الحواجز والأنقاض دون أي اعتماد على الذكاء الاصطناعي.',
+                    en: 'Pure physics acoustic-thermal transduction architecture capturing sub-audible micro-thermal air fluctuations through barriers and rubble without AI dependency.'
+                },
+                architecture: {
+                    ar: 'يعتمد التصميم على تحويل التغيرات الحرارية النانوية الناتجة عن ضغط الموجات الصوتية ونبضات التنفس إلى إشارات كهربائية نقية عبر تضخيم منخفض الضوضاء ومعالجة إشارة حتمية (Deterministic Signal Processing) لضمان موثوقية مطلقة في عمليات الإنقاذ.',
+                    en: 'Converts micro-thermal fluctuations induced by acoustic pressure waves and respiratory pulses into clean electrical signals using ultra-low-noise analog conditioning and deterministic hardware signal processing with zero cloud or AI latency.'
+                },
+                highlights: {
+                    ar: [
+                        'عمل فيزيائي حتمي 100% دون الحاجة لمعالجات AI أو اتصال بالإنترنت.',
+                        'اختراق الحواجز الصلبة لالتقاط المؤشرات الحيوية تحت الأنقاض.',
+                        'مُعدّ ومُقدّم كمفهوم إنقاذ أمني متقدم لجائزة الأمير نايف للأمن العربي 2026.'
+                    ],
+                    en: [
+                        '100% deterministic physics operation with zero AI or cloud dependency.',
+                        'Penetrates solid barriers to detect faint respiratory and acoustic cues under rubble.',
+                        'Engineered as a civil-defense rescue concept for the Prince Naif Award for Arab Security 2026.'
+                    ]
+                },
+                stack: ['Thermal-Acoustic Transducers', 'Analog Signal Conditioning', 'Ultra-Low Noise Amp', 'Zero-AI Deterministic Physics']
+            },
+            {
+                id: 'safety-jacket',
+                track: 'hardware',
+                icon: 'fa-shield-halved',
+                badge: { ar: 'نموذج أولي وظيفي • IoT', en: 'Functional Prototype • Wearable IoT' },
+                status: { ar: 'نموذج سلامة مرورية ثلاثي الأبعاد', en: '360° Blind-Spot Wearable Prototype' },
+                title: {
+                    ar: 'السترة الذكية لحماية سائقي الدراجات النارية',
+                    en: 'Smart Safety Jacket for Motorcyclists'
+                },
+                shortDesc: {
+                    ar: 'نظام أمان قابل للارتداء بزاوية 360 درجة مزود بمستشعرات فوق صوتية ومحركات اهتزاز لمسية للتحذير المبكر من التصادمات.',
+                    en: '360-degree blind-spot ultrasonic proximity and haptic-visual collision warning wearable engineered for motorcycle rider protection.'
+                },
+                architecture: {
+                    ar: 'تعمل مصفوفة مستشعرات HC-SR04 فوق الصوتية مع معالج ESP32 ثنائي النواة لحساب مسافة وسرعة اقتراب المركبات في النقاط العمياء، وتفعيل تنبيهات لمسية متدرجة (Haptic Actuators) وإضاءة LED عالية السطوع مع إدارة طاقة مستقرة.',
+                    en: 'Dual-core ESP32 processes a multi-array of HC-SR04 ultrasonic sensors to compute closing velocity in blind spots, triggering directional PWM haptic actuators and high-luminance warning LEDs powered by regulated Li-Ion circuitry.'
+                },
+                highlights: {
+                    ar: [
+                        'تغطية محيطية للنقاط العمياء والخلفية في أجزاء من الثانية.',
+                        'تنبيهات اهتزازية اتجاهية تحافظ على تركيز السائق دون تشتيت بصري.',
+                        'تنظيم طاقة عالي الكفاءة عبر محولات LM2596 ووحدات شحن TP4056.'
+                    ],
+                    en: [
+                        '360-degree real-time proximity scanning for rear and blind-spot hazards.',
+                        'Directional tactile vibration alerts prevent visual distraction at high speeds.',
+                        'Stable regulated power architecture utilizing LM2596 buck converters and TP4056.'
+                    ]
+                },
+                stack: ['ESP32 Dual-Core', 'Multi-Array HC-SR04', 'LM2596 Buck Regulation', 'TP4056 Li-Ion', 'Haptic & LED Array']
+            },
+            {
+                id: 'haptic-spatial-radar',
+                track: 'hardware',
+                icon: 'fa-radar',
+                badge: { ar: 'نموذج استشعار مكاني مبكر', en: 'Early Wearable Prototype' },
+                status: { ar: 'نظام وعي مكاني لمسي', en: 'Tactile Spatial Awareness System' },
+                title: {
+                    ar: 'نظام التحذير اللمسي الشخصي والرادار المكاني',
+                    en: 'Personal Haptic Collision-Warning & Spatial Radar Wearable'
+                },
+                shortDesc: {
+                    ar: 'نموذج أولي مبكر للوعي المكاني يترجم متجهات المسافة والعوائق إلى نبضات لمسية اتجاهية للعمل في بيئات انعدام الرؤية والدخان.',
+                    en: 'Early wearable spatial awareness prototype translating distance vectors into directional tactile pulses for low-visibility and smoke-filled environments.'
+                },
+                architecture: {
+                    ar: 'يجمع النظام بين مستشعرات قياس المدى فوق الصوتية والضوئية (ToF) ومتحكم دقيق منخفض الاستهلاك للتحكم في مصفوفة محركات الاهتزاز بتعديل عرض النبضة (PWM) لتمثيل قرب العوائق بدقة حسية.',
+                    en: 'Combines ultrasonic and Time-of-Flight (ToF) ranging sensors with a low-power microcontroller driving PWM haptic motor channels to map obstacle proximity onto tactile sensations.'
+                },
+                highlights: {
+                    ar: [
+                        'ملاحة آمنة في البيئات المظلمة أو المليئة بالدخان دون الاعتماد على الرؤية.',
+                        'تدرج ذكي في شدة وتردد النبضات اللمسية حسب المسافة.',
+                        'تصميم مدمج خفيف الوزن منخفض استهلاك الطاقة.'
+                    ],
+                    en: [
+                        'Enables obstacle navigation in zero-visibility, smoke, or dust conditions.',
+                        'Proportional PWM tactile pulse frequency mapped to real-time distance.',
+                        'Ergonomic ultra-low-power wearable circuit design.'
+                    ]
+                },
+                stack: ['Microcontroller Array', 'Ultrasonic / ToF Ranging', 'PWM Haptic Drivers', 'Low-Power Circuitry']
+            },
+            {
+                id: 'offgrid-comms',
+                track: 'hardware',
+                icon: 'fa-tower-broadcast',
+                badge: { ar: 'اتصالات طوارئ هجينة', en: 'Off-Grid Emergency RF' },
+                status: { ar: 'اتصالات إنقاذ بحرية وصحراوية', en: 'Marine & Desert Rescue Comms' },
+                title: {
+                    ar: 'نظام الاتصالات الهجين خارج الشبكة للطوارئ',
+                    en: 'Hybrid Analog-Digital Off-Grid Emergency Radio'
+                },
+                shortDesc: {
+                    ar: 'جهاز إرسال واستقبال بعيد المدى يدمج دوائر الترددات التناظرية المستخلصة مع حزم LoRa الرقمية للإنقاذ البحري والصحراوي عند انقطاع الشبكات.',
+                    en: 'Resilient long-range transceiver bridging classic analog RF circuitry with digital LoRa packet telemetry for marine and desert rescue when cellular infrastructure fails.'
+                },
+                architecture: {
+                    ar: 'هندسة عكسية ودمج احترافي لدوائر RF التناظرية ووحدات الإدخال الميكانيكية الموثوقة مع شرائح LoRa SX1278 لتوفير قناة اتصال مزدوجة النطاق قادرة على إرسال إشارات الاستغاثة والإحداثيات لمسافات شاسعة.',
+                    en: 'Bridges salvaged analog RF stages and tactile rotary/telegraph hardware interfaces with LoRa SX1278 digital transceivers, creating a dual-band emergency beacon resilient against infrastructure blackouts.'
+                },
+                highlights: {
+                    ar: [
+                        'تواصل مستقل تماماً عن أبراج الاتصالات الخلوية والأقمار الصناعية التجارية.',
+                        'تكامل فريد بين الموثوقية التناظرية والتشفير الرقمي لحزم البيانات.',
+                        'مصمم خصيصاً لعمليات الإنقاذ في الصحراء والمياه الإقليمية.'
+                    ],
+                    en: [
+                        '100% independent of cellular networks and commercial telecom infrastructure.',
+                        'Combines analog RF fallback resilience with digital LoRa packet telemetry.',
+                        'Engineered for rugged desert and coastal rescue operations.'
+                    ]
+                },
+                stack: ['LoRa SX1278 Transceivers', 'Salvaged Analog RF', 'Tactile Rotary/Telegraph UI', 'Dual-Band Beacon']
+            },
+            {
+                id: 'obd2-telemetry-node',
+                track: 'hardware',
+                icon: 'fa-microchip',
+                badge: { ar: 'عتاد قياس وتشخيص المركبات', en: 'Automotive Hardware Interface' },
+                status: { ar: 'عقدة قياس CAN-Bus و K-Line', en: 'CAN-Bus & K-Line Telemetry Node' },
+                title: {
+                    ar: 'وحدة القياس عن بُعد وتشخيص أعطال المركبات',
+                    en: 'Portable Multi-Protocol OBD-II Telemetry & Fault-Capture Node'
+                },
+                shortDesc: {
+                    ar: 'واجهة عتاد مدمجة لبروتوكولات CAN-bus و K-Line تبث قراءات الوقود، ضغط السحب، وتقديم الإشعال مباشرة إلى محركات التشخيص.',
+                    en: 'Embedded CAN-bus and K-Line hardware interface engineered to stream live fuel trims (STFT/LTFT), MAP pressure, ignition timing advance, and O2 waveforms.'
+                },
+                architecture: {
+                    ar: 'بنية عتاد صلبة مبنية على شرائح اتصال ELM327/CAN مع دوائر حماية ضد ارتفاع الجهد والحرارة، مصممة لاستطلاع معرفات البيانات (PID Polling) بسرعة عالية وبثها لحظياً لتطبيقات التحليل.',
+                    en: 'Ruggedized ELM327/CAN transceiver hardware protected against automotive thermal and voltage transients, executing high-frequency PID polling to stream live sensor waveforms.'
+                },
+                highlights: {
+                    ar: [
+                        'استطلاع لحظي عالي السرعة لقراءات STFT/LTFT وضغط MAP وحساسات O2.',
+                        'حماية إلكترونية متكاملة ضد تقلبات الجهد الكهربائي في المركبات.',
+                        'توافق واسع مع بروتوكولات السيارات الحديثة والكلاسيكية.'
+                    ],
+                    en: [
+                        'High-speed real-time PID polling for STFT/LTFT, MAP, ignition timing, and O2 sensors.',
+                        'Built-in automotive voltage transient and thermal protection circuitry.',
+                        'Multi-protocol support across CAN-bus and legacy K-Line ECUs.'
+                    ]
+                },
+                stack: ['ELM327 / CAN Transceiver', 'Real-Time PID Polling', 'Transient Protection', 'K-Line Interface']
+            },
+            {
+                id: 'marine-buoy',
+                track: 'hardware',
+                icon: 'fa-anchor',
+                badge: { ar: 'نموذج رصد بيئي وبحري', en: 'Marine Telemetry Prototype' },
+                status: { ar: 'مصمم لمياه الخليج العربي — الشمال', en: 'Designed for Arabian Gulf — Al Shamal' },
+                title: {
+                    ar: 'عوامة الرصد البحري والساحلي الذكية',
+                    en: 'Coastal & Marine Autonomous Environmental Buoy Prototype'
+                },
+                shortDesc: {
+                    ar: 'عقدة قياس بحرية ذاتية التغذية بالطاقة الشمسية مصممة لمياه الخليج العربي (الشمال) لمراقبة حرارة المياه وحركة الأمواج والانجراف عبر LoRa.',
+                    en: 'Self-powered solar marine telemetry node designed for Arabian Gulf coastal waters (Al Shamal) monitoring water temperature, wave motion, and GPS drift via LoRa.'
+                },
+                architecture: {
+                    ar: 'هيكل محكم الإغلاق بمعيار IP68 مزود بشحن شمسي MPPT، وحساسات GPS و IMU لقياس ارتفاع الأمواج والانجراف البحري، مع إرسال البيانات لاسلكياً عبر LoRa إلى محطات الاستقبال الساحلية.',
+                    en: 'Hermetically sealed IP68 marine enclosure integrating MPPT solar charging, GPS/IMU motion sensors, and thermal probes relaying live coastal telemetry over long-range LoRa to shore stations.'
+                },
+                highlights: {
+                    ar: [
+                        'تشغيل ذاتي مستمر بالطاقة الشمسية في البيئة البحرية عالية الرطوبة.',
+                        'تتبع دقيق للانجراف البحري وحركة الأمواج ودرجة حرارة المياه.',
+                        'بث لاسلكي بعيد المدى إلى الشاطئ دون الحاجة لشبكات خلوية بحرية.'
+                    ],
+                    en: [
+                        'Autonomous solar MPPT power system engineered for harsh Gulf marine conditions.',
+                        'Real-time wave motion (IMU), water temperature, and GPS drift tracking.',
+                        'Long-range LoRa shore relay eliminating offshore cellular costs.'
+                    ]
+                },
+                stack: ['Solar MPPT Charging', 'LoRa Long-Range Telemetry', 'Hermetic IP68 Enclosure', 'GPS / IMU Sensors']
+            },
+
+            // === B. DEPLOYED SOFTWARE & AI ARCHITECTURES (4) ===
+            {
+                id: 'richie-car',
+                track: 'software',
+                icon: 'fa-car-burst',
+                badge: { ar: 'منصة ذكاء اصطناعي للسيارات', en: 'Deployed AI Diagnostic Engine' },
+                status: { ar: 'تشخيص استباقي وعزل للأعطال', en: 'Root-Cause Fault Isolation' },
+                title: {
+                    ar: 'تطبيق ريتشي كار — تشخيص أعطال السيارات بالذكاء الاصطناعي',
+                    en: 'Richie Car — AI Automotive Diagnostic Engine'
+                },
+                shortDesc: {
+                    ar: 'نظام ذكي لعزل الأعطال يربط رسوم حساسات OBD-II الحية وسلوك الفاكيوم ونظام EVAP مع أشجار الأعراض الميكانيكية لتحديد القطعة المتعطلة بدقة.',
+                    en: 'Intelligent fault-isolation system correlating live OBD-II sensor graphs, vacuum/EVAP behavior, and mechanical symptom trees to pinpoint root-cause component failures.'
+                },
+                architecture: {
+                    ar: 'محرك تشخيص يجمع بين قواعد الفيزياء الميكانيكية وهندسة موجهات الذكاء الاصطناعي لتحليل التليمترية الحية وعزل السبب الجذري للعطل بدلاً من الاكتفاء بقراءة أكواد الخطأ العامة.',
+                    en: 'Combines multi-make mechanical rule trees with specialized AI diagnostic inference to parse live OBD-II telemetry streams and isolate exact component failures.'
+                },
+                highlights: {
+                    ar: [
+                        'تحليل مترابط لقراءات الحساسات الحية وسلوك نظام التبخير والفاكيوم.',
+                        'تحديد السبب الجذري للعطل وتقليل تكاليف تبديل القطع العشوائي.',
+                        'دعم متعدد لطرازات السيارات بواجهة تحليل واضحة.'
+                    ],
+                    en: [
+                        'Correlates live sensor graphs, fuel trims, and vacuum/EVAP patterns.',
+                        'Pinpoints root-cause component failures rather than generic DTC descriptions.',
+                        'Multi-make diagnostic rule engine with structured repair guidance.'
+                    ]
+                },
+                stack: ['AI Diagnostic Prompts', 'Live OBD-II Parsing', 'Multi-Make Rule Engine', 'Next.js & Supabase']
+            },
+            {
+                id: 'proptech-dima',
+                track: 'software',
+                icon: 'fa-building-shield',
+                badge: { ar: 'منظومة سحابية + المساعدة «ديما»', en: 'Full-Stack PropTech & AI' },
+                status: { ar: 'منصة ويب + تطبيق جوال + TOTP 2FA', en: 'Web + Flutter + TOTP 2FA' },
+                title: {
+                    ar: 'منظومة العقارات الذكية والمساعدة الرقمية «ديما»',
+                    en: 'Enterprise Real Estate PropTech Ecosystem & "Dima" AI Assistant'
+                },
+                shortDesc: {
+                    ar: 'منصة عقارية ثنائية اللغة متكاملة تشمل موقع ويب، تطبيق Flutter، بوابة موظفين بمصادقة TOTP، تنبيهات WhatsApp Cloud API، والمساعدة الذكية «ديما».',
+                    en: 'Full-stack bilingual real estate web platform, Flutter mobile app, staff portal with TOTP 2FA, automated WhatsApp Cloud API alerts, and conversational AI assistant "Dima".'
+                },
+                architecture: {
+                    ar: 'معمارية سحابية متكاملة مبنية على Next.js و Flutter و Supabase Edge Functions مع مشغلات PostgreSQL Triggers لإرسال إشعارات WhatsApp Business API الفورية، ومدعومة بالمساعدة الذكية «ديما» المتقنة للهجة القطرية والإنجليزية.',
+                    en: 'Unified cloud architecture powered by Next.js, Flutter, and Supabase Edge Functions with PostgreSQL triggers dispatching real-time WhatsApp Cloud API alerts, fronted by "Dima" AI fluent in Qatari Arabic and English.'
+                },
+                highlights: {
+                    ar: [
+                        'المساعدة الذكية «ديما» تتحدث اللهجة القطرية والإنجليزية بطلاقة لخدمة العملاء 24/7.',
+                        'بوابة موظفين محمية بالمصادقة الثنائية TOTP لإدارة العقارات والعملاء.',
+                        'تزامن لحظي بين الموقع الإلكتروني وتطبيق الجوال وإشعارات واتساب التلقائية.'
+                    ],
+                    en: [
+                        'Conversational AI assistant "Dima" fluent in Qatari Arabic and English.',
+                        'Enterprise staff portal protected with TOTP two-factor authentication.',
+                        'Real-time synchronization across Web, Flutter mobile app, and WhatsApp webhooks.'
+                    ]
+                },
+                stack: ['Next.js & Flutter', 'Supabase Edge Functions', 'PostgreSQL Triggers', 'WhatsApp Cloud API', 'TOTP Security', 'Dima AI']
+            },
+            {
+                id: 'richie-milano-alirglobal',
+                track: 'software',
+                icon: 'fa-bag-shopping',
+                badge: { ar: 'منصات تجارة إلكترونية عالمية', en: 'Production E-Commerce' },
+                status: { ar: 'أداء فائق على شبكة Vercel Edge', en: 'Deployed on Vercel Edge Network' },
+                title: {
+                    ar: 'منصات التجارة الإلكترونية العالمية Richie Milano & AlirGlobal',
+                    en: 'Richie Milano & AlirGlobal E-Commerce Platforms'
+                },
+                shortDesc: {
+                    ar: 'منصات تجارية عالية السرعة ثنائية اللغة (عربي/إنجليزي) منشورة على Vercel مع بوابات دفع متكاملة، كتالوجات ديناميكية، وأنظمة QR متجهة.',
+                    en: 'High-speed bilingual commercial platforms deployed on Vercel with integrated payment gateways, dynamic catalogs, and vector QR branding pipelines.'
+                },
+                architecture: {
+                    ar: 'بنية Next.js App Router محسّنة للسرعة ومحركات البحث على شبكة Vercel Edge Network، مع دعم التبديل السلس RTL/LTR، وتكامل بوابات الدفع الإلكتروني وتوليد رموز QR بصيغ SVG للطباعة.',
+                    en: 'Built on Next.js App Router and Vercel Edge Network with native RTL/LTR bilingual localization, secure payment gateway pipelines, and automated vector SVG QR branding.'
+                },
+                highlights: {
+                    ar: [
+                        'سرعة تحميل فائقة وتجربة تسوق سلسة باللغتين العربية والإنجليزية.',
+                        'تكامل آمن مع بوابات الدفع الإلكتروني وإدارة الطلبات.',
+                        'توليد تلقائي لرموز QR عالية الدقة للطباعة والتغليف التجاري.'
+                    ],
+                    en: [
+                        'Sub-second global page loads on Vercel Edge Network with full RTL/LTR support.',
+                        'Seamless payment gateway integration and dynamic inventory catalogs.',
+                        'Automated vector QR branding pipeline for packaging and print.'
+                    ]
+                },
+                stack: ['Next.js App Router', 'Vercel Edge Network', 'Bilingual i18n', 'Payment Gateways', 'Vector QR Pipeline']
+            },
+            {
+                id: 'hermes-agent',
+                track: 'software',
+                icon: 'fa-robot',
+                badge: { ar: 'وكيل ذكاء اصطناعي مستقل', en: 'Autonomous AI Agent' },
+                status: { ar: 'أتمتة النشر واستقطاب العملاء', en: 'Multi-Channel Lead & Publishing' },
+                title: {
+                    ar: 'وكيل الذكاء الاصطناعي المستقل للنشر وتوليد العملاء Hermes',
+                    en: 'Hermes Autonomous AI Lead & Publishing Agent'
+                },
+                shortDesc: {
+                    ar: 'محرك أتمتة ذكي لتنسيق المتصفح والنشر التلقائي متعدد القنوات واستقطاب العملاء المحتملين ومزامنتهم مع أنظمة إدارة العملاء.',
+                    en: 'Automated browser-orchestration and social media publishing pipeline capable of multi-channel content distribution and automated lead capture.'
+                },
+                architecture: {
+                    ar: 'تنسيق متقدم لوكلاء النماذج اللغوية (LLM Agent Workflows) مع أتمتة المتصفح والجدولة الذكية لنشر المحتوى عبر المنصات الرقمية واستخلاص بيانات العملاء المحتملين وتحديثها تلقائياً.',
+                    en: 'Orchestrates autonomous LLM agent workflows with headless browser automation and scheduling engines to execute multi-channel publishing and automated CRM lead capture.'
+                },
+                highlights: {
+                    ar: [
+                        'نشر تلقائي منسق عبر منصات التواصل والقنوات الرقمية.',
+                        'استقطاب وتأهيل العملاء المحتملين آلياً على مدار الساعة.',
+                        'مزامنة فورية للبيانات مع قواعد البيانات وأنظمة CRM.'
+                    ],
+                    en: [
+                        'Autonomous multi-channel content scheduling and distribution.',
+                        '24/7 automated lead discovery, enrichment, and CRM synchronization.',
+                        'Resilient browser-orchestration workflows with deterministic guardrails.'
+                    ]
+                },
+                stack: ['Browser Automation', 'LLM Agent Workflows', 'Automated Scheduling', 'CRM Sync APIs']
+            },
+
+            // === C. FUTURE R&D STUDIES & FRONTIER CONCEPTS 2026–2030 (4) ===
+            {
+                id: 'study-subrubble-array',
+                track: 'future',
+                icon: 'fa-atom',
+                badge: { ar: 'دراسة مستقبلية 2026–2030', en: 'Future R&D Study 2026–2030' },
+                status: { ar: 'المرحلة الثانية R&D / دراسة براءة اختراع', en: 'R&D Phase II / Patent Study' },
+                title: {
+                    ar: 'دراسة مصفوفة الإنقاذ الحراري والصوتي تحت الأنقاض',
+                    en: 'Bio-Thermal & Acoustic Sub-Rubble Rescue Array'
+                },
+                shortDesc: {
+                    ar: 'دراسة دمج متعدد الحساسات تجمع بين الميكروفونات الحرارية الكمية وتثليث المصفوفات الصوتية لتحديد مواقع المحاصرين بدقة دون اتصال سحابي.',
+                    en: 'Next-generation multi-sensor fusion study combining quantum thermal microphones with directional phased-array acoustic triangulation to locate trapped survivors offline.'
+                },
+                architecture: {
+                    ar: 'تطوير خوارزميات تثليث مكاني (Phased-Array Triangulation) تربط عدة وحدات من الميكروفون الحراري الكمي لتكوين خريطة حرارية-صوتية ثلاثية الأبعاد لمواقع الناجين تحت الأنقاض بدقة سنتيمترية دون الاعتماد على السحابة.',
+                    en: 'Fuses an array of quantum thermal microphones with directional phased-array acoustic triangulation to reconstruct 3D survivor coordinates beneath collapsed structures without cloud connectivity.'
+                },
+                highlights: {
+                    ar: [
+                        'تحديد الموقع ثلاثي الأبعاد للناجين عبر دمج الإشارات الحرارية والصوتية.',
+                        'عمل ميداني مستقل بالكامل في مناطق الكوارث المعزولة.',
+                        'المرحلة الثانية من البحث والتطوير تمهيداً لتسجيل براءة اختراع متكاملة.'
+                    ],
+                    en: [
+                        '3D spatial localization of trapped survivors via thermal-acoustic sensor fusion.',
+                        'Zero-connectivity field operation designed for disaster zones.',
+                        'Advancing through R&D Phase II toward formal patent filing.'
+                    ]
+                },
+                stack: ['Phased-Array Triangulation', 'Quantum Thermal Fusion', 'Embedded DSP', 'R&D Phase II / Patent Study']
+            },
+            {
+                id: 'study-neuro-adaptive',
+                track: 'future',
+                icon: 'fa-brain',
+                badge: { ar: 'دراسة بحثية متقدمة', en: 'Frontier Signal Study' },
+                status: { ar: 'دراسة نظرية ومعالجة إشارات حيوية', en: 'Theoretical & Signal Processing Study' },
+                title: {
+                    ar: 'دراسة الواجهات العصبية التكيفية ومعالجة الإشارات الحيوية',
+                    en: 'Neuro-Adaptive Human-Machine Interface & Reality Decoding Telemetry'
+                },
+                shortDesc: {
+                    ar: 'بحث استكشافي مستلهم من الفسيولوجيا العصبية وفك تشفير إشارات EEG الحيوية غير الجراحية لترجمة الحالات الإدراكية الدقيقة إلى أوامر عتاد حتمية.',
+                    en: 'Exploratory research inspired by neurophysiology and non-invasive EEG/biometric signal decoding to translate micro-cognitive states into deterministic hardware commands.'
+                },
+                architecture: {
+                    ar: 'تحليل الترددات الدماغية والإشارات الحيوية الدقيقة باستخدام مرشحات رقمية متقدمة لاستخلاص أنماط التركيز والاستجابة العصبية وتحويلها إلى بروتوكولات تحكم آمنة للأنظمة المدمجة.',
+                    en: 'Applies adaptive digital filtering to non-invasive EEG and biometric telemetry streams, decoding micro-cognitive intent patterns into deterministic low-latency hardware control signals.'
+                },
+                highlights: {
+                    ar: [
+                        'معالجة غير جراحية للإشارات العصبية والحيوية بدقة زمنية عالية.',
+                        'ترجمة الأنماط الإدراكية إلى أوامر تحكم حتمية للأنظمة الحساسة.',
+                        'نموذج بحثي متقدم للتفاعل المباشر بين الإنسان والآلة.'
+                    ],
+                    en: [
+                        'Non-invasive EEG and biometric signal filtering and feature extraction.',
+                        'Translates micro-cognitive states into deterministic hardware triggers.',
+                        'Foundational research for next-generation assistive and industrial HMIs.'
+                    ]
+                },
+                stack: ['Non-Invasive EEG Telemetry', 'Biometric DSP', 'Cognitive State Decoding', 'Theoretical R&D Study']
+            },
+            {
+                id: 'study-solar-lora-mesh',
+                track: 'future',
+                icon: 'fa-solar-panel',
+                badge: { ar: 'مخطط بنية تحتية مستقبلية', en: 'Architecture Blueprint' },
+                status: { ar: 'مخطط معماري ومحاكاة ميدانية — قطر', en: 'Architecture Blueprint & Field Simulation' },
+                title: {
+                    ar: 'دراسة شبكة استشعار شمسية ذاتية التشغيل للمناطق الصحراوية والساحلية',
+                    en: 'Autonomous Solar-LoRa Mesh Grid for Arid & Coastal Zones'
+                },
+                shortDesc: {
+                    ar: 'معمارية اتصالات شبكية لامركزية بدون بنية تحتية تستخدم عقد ESP32/LoRa فائقة التوفير للطاقة للأمن البيئي والسلامة البحرية في قطر.',
+                    en: 'Decentralized zero-infrastructure mesh communication architecture using ultra-low-power ESP32/LoRa nodes for environmental security, marine safety, and remote asset tracking across Qatar.'
+                },
+                architecture: {
+                    ar: 'تصميم شبكة عقدية ذاتية الالتئام (Self-Healing Mesh Network) تعمل بالطاقة الشمسية وتغطي المناطق الصحراوية والساحلية في قطر لنقل بيانات الطقس، السلامة البحرية، وتتبع الأصول البعيدة دون الحاجة لأبراج اتصالات.',
+                    en: 'Self-healing solar-powered LoRa mesh topology engineered for Qatari arid and coastal corridors, relaying environmental telemetry, marine distress beacons, and asset tracking with zero telecom infrastructure.'
+                },
+                highlights: {
+                    ar: [
+                        'تغطية واسعة للمناطق الصحراوية والساحلية بدون تكاليف بنية تحتية.',
+                        'استهلاك طاقة فائق الانخفاض مع تشغيل شمسي مستدام على مدار العام.',
+                        'توجيه شبكي ذكي يضمن استمرارية نقل البيانات حتى عند تعطل إحدى العقد.'
+                    ],
+                    en: [
+                        'Zero-infrastructure mesh coverage across remote desert and coastal zones.',
+                        'Ultra-low-power sleep cycles paired with year-round solar harvesting.',
+                        'Self-healing packet routing ensures uninterrupted telemetry delivery.'
+                    ]
+                },
+                stack: ['Self-Healing LoRa Mesh', 'Ultra-Low-Power ESP32', 'Solar Harvesting', 'Field Simulation Study']
+            },
+            {
+                id: 'study-edge-ai-twin',
+                track: 'future',
+                icon: 'fa-gauge-high',
+                badge: { ar: 'دراسة الذكاء الاصطناعي على الحافة', en: 'Edge-AI Predictive Study' },
+                status: { ar: 'دراسة تكميم النماذج وبيانات التليمترية', en: 'Model Quantization & Telemetry Study' },
+                title: {
+                    ar: 'دراسة التوأم الرقمي والتنبؤ بالأعطال الميكانيكية على الحافة Edge-AI',
+                    en: 'Edge-AI Predictive Automotive & Fleet Digital Twin'
+                },
+                shortDesc: {
+                    ar: 'تشغيل نماذج عصبية مكماة مباشرة على عتاد OBD-II المحلي للتنبؤ بتآكل مضخة المياه وملفات الإشعال والمحول الحفاز قبل التعطل بأسابيع دون إنترنت.',
+                    en: 'Running quantized neural models directly on local vehicle OBD-II hardware to predict water pump, ignition coil, catalytic, and transmission wear weeks before failure without internet access.'
+                },
+                architecture: {
+                    ar: 'ضغط وتكميم نماذج التعلم الآلي (Model Quantization) لتعمل محلياً على المتحكمات الدقيقة داخل المركبة، وبناء توأم رقمي لحظي يحلل الانحرافات الدقيقة في التليمترية للتنبؤ المبكر بالأعطال الميكانيكية.',
+                    en: 'Compresses and quantizes predictive neural networks to execute directly on local vehicle microcontroller hardware, maintaining an offline Digital Twin that forecasts component degradation weeks in advance.'
+                },
+                highlights: {
+                    ar: [
+                        'تنبؤ استباقي بأعطال مضخة المياه، الكويلات، المحول الحفاز، وناقل الحركة.',
+                        'معالجة محلية 100% على العتاد المدمج دون الحاجة لاتصال بالإنترنت.',
+                        'خفض تكاليف صيانة الأساطيل ومنع التوقف المفاجئ للمركبات.'
+                    ],
+                    en: [
+                        'Forecasts water pump, ignition coil, catalytic converter, and transmission wear early.',
+                        '100% offline Edge-AI inference running directly on embedded OBD-II nodes.',
+                        'Reduces fleet downtime and prevents catastrophic mechanical failures.'
+                    ]
+                },
+                stack: ['Quantized Edge-AI', 'Automotive Digital Twin', 'Embedded OBD-II Hardware', 'Predictive Telemetry Dataset']
+            }
+        ];
+
+        // State Management
+        let currentLang = localStorage.getItem('kg_portfolio_lang') || 'ar';
+        let currentFilter = 'all';
+        let activeModalProjectId = null;
+
+        // Apply Language & Document Direction (RTL / LTR)
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('kg_portfolio_lang', lang);
+
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', lang);
+            htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+            const t = i18n[lang];
+
+            // Update Toggle Button & Sub-brand
+            document.getElementById('lang-btn-label').textContent = t.toggleBtn;
+            document.getElementById('nav-sub-brand').textContent = t.subBrand;
+            document.getElementById('composer-lang-badge').textContent = `MODE: ${lang.toUpperCase()}`;
+
+            // Update all data-i18n elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.textContent = t[key];
+                }
+            });
+
+            // Update Form Placeholders & Topic Select Options
+            document.getElementById('input-name').placeholder = t.formNamePlaceholder;
+            document.getElementById('input-message').placeholder = t.formMsgPlaceholder;
+
+            const topicSelect = document.getElementById('input-topic');
+            const prevIdx = topicSelect.selectedIndex >= 0 ? topicSelect.selectedIndex : 0;
+            topicSelect.innerHTML = t.formTopics.map((topic, idx) =>
+                `<option value="${topic}" ${idx === prevIdx ? 'selected' : ''}>${topic}</option>`
+            ).join('');
+
+            // Re-render projects and open modal if active
+            renderProjectsGrid();
+            if (activeModalProjectId) {
+                openModal(activeModalProjectId);
+            }
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        }
+
+        // Filter Projects
+        function setProjectFilter(track) {
+            currentFilter = track;
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                btn.classList.remove('bg-cyberCyan', 'text-obsidian', 'shadow-md');
+                btn.classList.add('text-slate-300');
+            });
+
+            const activeBtn = document.getElementById(`filter-btn-${track}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-300');
+                activeBtn.classList.add('bg-cyberCyan', 'text-obsidian', 'shadow-md');
+            }
+
+            renderProjectsGrid();
+        }
+
+        // Render Projects Cards
+        function renderProjectsGrid() {
+            const grid = document.getElementById('projects-grid');
+            const t = i18n[currentLang];
+
+            const filtered = currentFilter === 'all'
+                ? projectsData
+                : projectsData.filter(p => p.track === currentFilter);
+
+            grid.innerHTML = filtered.map(project => {
+                let accent = 'cyberCyan';
+                let hoverClass = '';
+                let badgeClass = 'bg-cyberCyan/10 text-cyberCyan border-cyberCyan/30';
+
+                if (project.track === 'hardware') {
+                    accent = 'amberGold';
+                    hoverClass = 'amber-hover';
+                    badgeClass = 'bg-amberGold/10 text-amberGold border-amberGold/30';
+                } else if (project.track === 'future') {
+                    accent = 'purple-400';
+                    badgeClass = 'bg-purple-500/15 text-purple-300 border-purple-500/35';
+                }
+
+                const visibleStack = project.stack.slice(0, 3).map(tech =>
+                    `<span class="tech-mono text-[11px] px-2.5 py-1 rounded-md bg-[#0A0E17]/90 border border-white/10 text-slate-300">${tech}</span>`
+                ).join('');
+
+                const extraCount = project.stack.length > 3
+                    ? `<span class="tech-mono text-[11px] px-2 py-1 rounded-md bg-white/5 text-slate-400">+${project.stack.length - 3}</span>`
+                    : '';
+
+                return `
+                    <article onclick="openModal('${project.id}')" class="glass-panel ${hoverClass} rounded-3xl p-6 flex flex-col justify-between cursor-pointer group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeClass}">
+                                    ${project.badge[currentLang]}
+                                </span>
+                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-${accent} group-hover:scale-110 transition-transform shrink-0">
+                                    <i class="fa-solid ${project.icon}"></i>
+                                </div>
+                            </div>
+
+                            <div class="text-[11px] font-semibold text-slate-400 mb-2 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-${accent}"></span>
+                                <span>${project.status[currentLang]}</span>
+                            </div>
+
+                            <h3 class="text-xl font-heading font-extrabold text-white group-hover:text-${accent} transition-colors leading-snug mb-3">
+                                ${project.title[currentLang]}
+                            </h3>
+
+                            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                                ${project.shortDesc[currentLang]}
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5" dir="ltr">
+                                ${visibleStack}
+                                ${extraCount}
+                            </div>
+
+                            <button type="button" class="w-full py-3 px-4 rounded-xl bg-white/5 group-hover:bg-${accent} group-hover:text-obsidian border border-white/10 group-hover:border-${accent} text-xs sm:text-sm font-heading font-bold text-white transition-all flex items-center justify-between">
+                                <span>${t.viewDetails}</span>
+                                <i class="fa-solid ${currentLang === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'}"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Project Details Modal
+        function openModal(projectId) {
+            const project = projectsData.find(p => p.id === projectId);
+            if (!project) return;
+
+            activeModalProjectId = projectId;
+            const t = i18n[currentLang];
+            let accent = 'cyberCyan';
+            let badgeClass = 'bg-cyberCyan/15 text-cyberCyan border-cyberCyan/40';
+
+            if (project.track === 'hardware') {
+                accent = 'amberGold';
+                badgeClass = 'bg-amberGold/15 text-amberGold border-amberGold/40';
+            } else if (project.track === 'future') {
+                accent = 'purple-400';
+                badgeClass = 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+            }
+
+            const modalContent = document.getElementById('modal-dynamic-content');
+            modalContent.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${badgeClass}">
+                                ${project.badge[currentLang]}
+                            </span>
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-slate-200 border border-white/10">
+                                ${project.status[currentLang]}
+                            </span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-heading font-black text-white leading-tight">
+                            ${project.title[currentLang]}
+                        </h3>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                            ${project.shortDesc[currentLang]}
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-[#0A0E17]/85 border border-white/10 space-y-2">
+                        <h4 class="text-sm font-bold text-${accent} flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>${t.modalArchTitle}</span>
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed">
+                            ${project.architecture[currentLang]}
+                        </p>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-${accent}"></i>
+                            <span>${t.modalHighlightsTitle}</span>
+                        </h4>
+                        <ul class="space-y-2">
+                            ${project.highlights[currentLang].map(item => `
+                                <li class="text-sm text-slate-300 flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-${accent} mt-2 shrink-0"></span>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
+                            ${t.modalStackTitle}
+                        </h4>
+                        <div class="flex flex-wrap gap-2" dir="ltr">
+                            ${project.stack.map(tech => `
+                                <span class="tech-mono text-xs px-3 py-1.5 rounded-xl bg-[#0A0E17] border border-${accent}/35 text-slate-100">
+                                    ${tech}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                        <a href="#contact" onclick="closeModal()" class="px-6 py-3 rounded-xl bg-${accent} text-obsidian font-heading font-extrabold text-sm hover:opacity-90 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>${t.modalCta}</span>
+                        </a>
+                        <button type="button" onclick="closeModal()" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-sm font-semibold transition-all">
+                            ${t.modalClose}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('project-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            activeModalProjectId = null;
+            document.getElementById('project-modal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Mobile Navigation Toggle
+        const mobileNavBtn = document.getElementById('mobile-nav-btn');
+        const mobileNavMenu = document.getElementById('mobile-nav-menu');
+        mobileNavBtn.addEventListener('click', () => {
+            mobileNavMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileNavMenu.classList.add('hidden'));
+        });
+
+        // Toast Feedback System (No alert())
+        function showToast(text, isWarning = false) {
+            const box = document.getElementById('toast-box');
+            const toast = document.createElement('div');
+            const accentBorder = isWarning ? 'border-amberGold/60' : 'border-cyberCyan/60';
+            const iconColor = isWarning ? 'text-amberGold' : 'text-cyberCyan';
+            const icon = isWarning ? 'fa-circle-exclamation' : 'fa-circle-check';
+
+            toast.className = `glass-panel ${accentBorder} px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm text-white pointer-events-auto transition-all duration-300 opacity-0 translate-y-2`;
+            toast.innerHTML = `<i class="fa-solid ${icon} ${iconColor} text-base"></i><span>${text}</span>`;
+
+            box.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // One-Click Copy Using document.execCommand('copy') for iFrame Compatibility
+        function copyValue(val) {
+            const t = i18n[currentLang];
+            const el = document.createElement('textarea');
+            el.value = val;
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${t.copiedToast} ${val}`);
+            } catch (err) {
+                showToast(val);
+            }
+            document.body.removeChild(el);
+        }
+
+        // Live Bilingual Message Composer (WhatsApp wa.me/97471515201 or Mailto)
+        function sendPreparedMessage(channel) {
+            const t = i18n[currentLang];
+            const name = document.getElementById('input-name').value.trim();
+            const topic = document.getElementById('input-topic').value;
+            const msg = document.getElementById('input-message').value.trim();
+
+            if (!name || !msg) {
+                showToast(t.validationToast, true);
+                return;
+            }
+
+            const composed = currentLang === 'ar'
+                ? `السلام عليكم مهندس خاليد كاسمي،\nالاسم: ${name}\nالمجال: ${topic}\nالتفاصيل:\n${msg}`
+                : `Hello Eng. Khalid Gasmi,\nName: ${name}\nTrack: ${topic}\nProject Details:\n${msg}`;
+
+            if (channel === 'whatsapp') {
+                const url = `https://wa.me/97471515201?text=${encodeURIComponent(composed)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+                showToast(t.dispatchWaToast);
+            } else {
+                const subject = encodeURIComponent(
+                    currentLang === 'ar'
+                        ? `تواصل مشروع (${topic}) - ${name}`
+                        : `Project Inquiry (${topic}) - ${name}`
+                );
+                window.location.href = `mailto:Khalidg92@gmail.com?subject=${subject}&body=${encodeURIComponent(composed)}`;
+                showToast(t.dispatchEmailToast);
+            }
+        }
+
+        // Initialize on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            applyLanguage(currentLang);
+        });
+    </script>
+</body>
+</html>
