@@ -107,6 +107,19 @@
             box-shadow: 0 16px 36px -12px rgba(255, 184, 0, 0.18);
         }
 
+        .glass-panel.emerald-hover:hover {
+            border-color: rgba(52, 211, 153, 0.45);
+            box-shadow: 0 16px 36px -12px rgba(52, 211, 153, 0.18);
+        }
+
+        /* Proficiency meter fills from the reading start in both directions */
+        .lang-meter > span {
+            display: block;
+            height: 100%;
+            border-radius: 9999px;
+            margin-inline-end: auto;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -161,10 +174,11 @@
             </a>
 
             <!-- Desktop Navigation Links -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+            <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-sm whitespace-nowrap font-semibold text-slate-300">
                 <a href="#about" data-i18n="navAbout" class="hover:text-cyberCyan transition-colors">نبذة هندسية</a>
                 <a href="#skills" data-i18n="navSkills" class="hover:text-cyberCyan transition-colors">المهارات والمسارات</a>
                 <a href="#projects" data-i18n="navProjects" class="hover:text-cyberCyan transition-colors">الابتكارات والمشاريع</a>
+                <a href="#background" data-i18n="navBackground" class="hover:text-cyberCyan transition-colors">المؤهلات والتطوع</a>
                 <a href="#contact" data-i18n="navContact" class="hover:text-amberGold transition-colors">تواصل مباشر</a>
             </nav>
 
@@ -175,17 +189,18 @@
                     <span id="lang-btn-label" class="tech-mono font-bold">EN</span>
                 </button>
 
-                <button id="mobile-nav-btn" aria-label="Menu" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-cyberCyan">
+                <button id="mobile-nav-btn" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-cyberCyan">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Dropdown Nav -->
-        <div id="mobile-nav-menu" class="hidden md:hidden border-t border-white/10 bg-[#0A0E17]/95 px-4 py-4 space-y-2">
+        <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-white/10 bg-[#0A0E17]/95 px-4 py-4 space-y-2">
             <a href="#about" data-i18n="navAbout" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200 font-semibold">نبذة هندسية</a>
             <a href="#skills" data-i18n="navSkills" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200 font-semibold">المهارات والمسارات</a>
             <a href="#projects" data-i18n="navProjects" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200 font-semibold">الابتكارات والمشاريع</a>
+            <a href="#background" data-i18n="navBackground" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200 font-semibold">المؤهلات والتطوع</a>
             <a href="#contact" data-i18n="navContact" class="mobile-link block py-2.5 px-3 rounded-xl bg-cyberCyan/10 text-cyberCyan font-bold">تواصل مباشر</a>
         </div>
     </header>
@@ -241,11 +256,11 @@
                     <!-- Key Metrics Row -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/10">
                         <div class="glass-panel rounded-2xl p-4 border-r-2 border-r-amberGold">
-                            <div class="tech-mono text-xl font-bold text-amberGold">06+</div>
+                            <div class="tech-mono text-xl font-bold text-amberGold">07+</div>
                             <div data-i18n="stat1" class="text-xs sm:text-sm text-slate-300 font-semibold mt-1">اختراعات عتاد وأنظمة استشعار</div>
                         </div>
                         <div class="glass-panel rounded-2xl p-4 border-r-2 border-r-cyberCyan">
-                            <div class="tech-mono text-xl font-bold text-cyberCyan">14+</div>
+                            <div class="tech-mono text-xl font-bold text-cyberCyan">15+</div>
                             <div data-i18n="stat2" class="text-xs sm:text-sm text-slate-300 font-semibold mt-1">ابتكارات، منصات، ودراسات R&D</div>
                         </div>
                         <div class="glass-panel rounded-2xl p-4 border-r-2 border-r-purple-400">
@@ -404,9 +419,51 @@
                                 <i class="fa-solid fa-robot text-cyberCyan text-sm"></i>
                                 <span class="tech-mono text-xs text-slate-200">AI Agents & Workflow Automation</span>
                             </div>
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-cyberCyan/20 flex items-center gap-3">
+                                <i class="fa-brands fa-python text-cyberCyan text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">Python</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-cyberCyan/20 flex items-center gap-3">
+                                <i class="fa-brands fa-html5 text-cyberCyan text-sm"></i>
+                                <span class="tech-mono text-xs text-slate-200">HTML5 & CSS3</span>
+                            </div>
                             <div class="p-3 rounded-xl bg-[#0A0E17]/80 border border-cyberCyan/20 flex items-center gap-3 sm:col-span-2">
                                 <i class="fa-brands fa-whatsapp text-cyberCyan text-sm"></i>
                                 <span class="tech-mono text-xs text-slate-200">Bilingual Web/E-Commerce & WhatsApp Cloud API</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track 3: Cybersecurity & Data -->
+                <div class="glass-panel emerald-hover rounded-3xl p-7 sm:p-8 border-t-4 border-t-emerald-400 lg:col-span-2">
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10">
+                        <div class="lg:w-5/12">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-14 h-14 rounded-2xl bg-emerald-400/15 border border-emerald-400/35 flex items-center justify-center text-emerald-400 text-2xl">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <span class="tech-mono text-xs px-3 py-1 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/30">TRACK 03 // SECURITY & DATA</span>
+                            </div>
+                            <h3 data-i18n="trackSecurityTitle" class="text-2xl font-heading font-extrabold text-white mb-2">
+                                الأمن السيبراني والبيانات
+                            </h3>
+                            <p data-i18n="trackSecurityDesc" class="text-sm text-slate-300 leading-relaxed">
+                                حماية الأنظمة والشبكات، وتحليل البيانات لاستخلاص مؤشرات تدعم القرار.
+                            </p>
+                        </div>
+                        <div class="lg:w-7/12 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="p-4 rounded-xl bg-[#0A0E17]/80 border border-emerald-400/20 flex items-center gap-3">
+                                <i class="fa-solid fa-user-shield text-emerald-400 text-sm"></i>
+                                <span data-i18n="skillCyber" class="text-sm font-semibold text-slate-200">الأمن السيبراني</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-[#0A0E17]/80 border border-emerald-400/20 flex items-center gap-3">
+                                <i class="fa-solid fa-network-wired text-emerald-400 text-sm"></i>
+                                <span data-i18n="skillNetwork" class="text-sm font-semibold text-slate-200">أمن الشبكات</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-[#0A0E17]/80 border border-emerald-400/20 flex items-center gap-3">
+                                <i class="fa-solid fa-chart-line text-emerald-400 text-sm"></i>
+                                <span data-i18n="skillData" class="text-sm font-semibold text-slate-200">تحليل البيانات</span>
                             </div>
                         </div>
                     </div>
@@ -434,11 +491,11 @@
                 <!-- Category Filter Buttons (4 Tracks) -->
                 <div class="flex flex-wrap gap-2 bg-slate-900/90 p-2 rounded-2xl border border-white/10">
                     <button onclick="setProjectFilter('all')" id="filter-btn-all" class="filter-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyberCyan text-obsidian shadow-md">
-                        <span data-i18n="filterAll">الكل (14)</span>
+                        <span data-i18n="filterAll">الكل (15)</span>
                     </button>
                     <button onclick="setProjectFilter('hardware')" id="filter-btn-hardware" class="filter-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-amberGold">
                         <i class="fa-solid fa-microchip mx-1 text-amberGold"></i>
-                        <span data-i18n="filterHardware">الاختراعات والعتاد (6)</span>
+                        <span data-i18n="filterHardware">الاختراعات والعتاد (7)</span>
                     </button>
                     <button onclick="setProjectFilter('software')" id="filter-btn-software" class="filter-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-cyberCyan">
                         <i class="fa-solid fa-code mx-1 text-cyberCyan"></i>
@@ -513,6 +570,117 @@
                     <p data-i18n="tl4Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         أبحاث مصفوفات الإنقاذ الحراري تحت الأنقاض، الواجهات العصبية التكيفية، وشبكات الاستشعار الشمسية المستقلة في قطر.
                     </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.6. EDUCATION, LANGUAGES & VOLUNTEERING -->
+    <section id="background" class="py-20 border-t border-white/10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="tech-mono text-xs font-semibold text-emerald-400 uppercase tracking-widest block mb-2">// ACADEMIC_LINGUISTIC_AND_SERVICE_PROFILE</span>
+                <h2 data-i18n="backgroundHeading" class="text-3xl sm:text-4xl font-black text-white">
+                    المؤهلات واللغات والعمل التطوعي
+                </h2>
+                <p data-i18n="backgroundSub" class="text-slate-400 mt-3 text-sm sm:text-base">
+                    الخلفية الأكاديمية، واللغات التي أعمل بها، والمشاركة في تأمين الفعاليات الكبرى والعمل الإنساني في قطر.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Education -->
+                <div class="glass-panel amber-hover rounded-3xl p-7 sm:p-8 border-t-4 border-t-amberGold">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-amberGold/15 border border-amberGold/35 flex items-center justify-center text-amberGold text-xl shrink-0">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 data-i18n="eduHeading" class="text-2xl font-heading font-extrabold text-white">المؤهلات العلمية والأكاديمية</h3>
+                    </div>
+                    <ol class="space-y-4">
+                        <li class="p-4 rounded-2xl bg-[#0A0E17]/80 border border-amberGold/20 flex items-start gap-4">
+                            <span class="tech-mono text-xs font-bold text-amberGold bg-amberGold/10 px-2.5 py-1 rounded-lg border border-amberGold/30 shrink-0">2002</span>
+                            <span data-i18n="edu1" class="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed">خريج مدرسة تكوين المعلمين</span>
+                        </li>
+                        <li class="p-4 rounded-2xl bg-[#0A0E17]/80 border border-amberGold/20 flex items-start gap-4">
+                            <span class="tech-mono text-xs font-bold text-amberGold bg-amberGold/10 px-2.5 py-1 rounded-lg border border-amberGold/30 shrink-0">MP</span>
+                            <span data-i18n="edu2" class="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed">سنة ثانية جامعية — علوم رياضية وفيزيائية (MP)</span>
+                        </li>
+                        <li class="p-4 rounded-2xl bg-[#0A0E17]/80 border border-amberGold/20 flex items-start gap-4">
+                            <span class="tech-mono text-xs font-bold text-amberGold bg-amberGold/10 px-2.5 py-1 rounded-lg border border-amberGold/30 shrink-0">1998</span>
+                            <span data-i18n="edu3" class="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed">بكالوريا علوم تجريبية</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Languages -->
+                <div class="glass-panel rounded-3xl p-7 sm:p-8 border-t-4 border-t-cyberCyan">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-cyberCyan/15 border border-cyberCyan/35 flex items-center justify-center text-cyberCyan text-xl shrink-0">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <h3 data-i18n="langHeading" class="text-2xl font-heading font-extrabold text-white">اللغات</h3>
+                    </div>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <li class="p-4 rounded-2xl bg-[#0A0E17]/80 border border-cyberCyan/20">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span data-i18n="langArabic" class="text-base font-bold text-white">العربية</span>
+                                <span data-i18n="levelNative" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyberCyan/15 text-cyberCyan border border-cyberCyan/35">اللغة الأم</span>
+                            </div>
+                            <div class="lang-meter h-1.5 rounded-full bg-white/10"><span class="bg-cyberCyan" style="width:100%"></span></div>
+                        </li>
+                        <li class="p-4 rounded-2xl bg-[#0A0E17]/80 border border-cyberCyan/20">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span data-i18n="langEnglish" class="text-base font-bold text-white">الإنجليزية</span>
+                                <span data-i18n="levelEnglish" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/5 text-slate-200 border border-white/15">إنجليزية مهنية</span>
+                            </div>
+                            <div class="lang-meter h-1.5 rounded-full bg-white/10"><span class="bg-cyberCyan/70" style="width:80%"></span></div>
+                        </li>
+                        <li class="p-4 rounded-2xl bg-[#0A0E17]/80 border border-cyberCyan/20">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span data-i18n="langFrench" class="text-base font-bold text-white">الفرنسية</span>
+                                <span data-i18n="levelProficient" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/5 text-slate-200 border border-white/15">متمكن</span>
+                            </div>
+                            <div class="lang-meter h-1.5 rounded-full bg-white/10"><span class="bg-cyberCyan/70" style="width:80%"></span></div>
+                        </li>
+                        <li class="p-4 rounded-2xl bg-[#0A0E17]/80 border border-cyberCyan/20">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span data-i18n="langSpanish" class="text-base font-bold text-white">الإسبانية</span>
+                                <span data-i18n="levelProficient" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/5 text-slate-200 border border-white/15">متمكن</span>
+                            </div>
+                            <div class="lang-meter h-1.5 rounded-full bg-white/10"><span class="bg-cyberCyan/70" style="width:80%"></span></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Volunteering & Major Events -->
+                <div class="glass-panel emerald-hover rounded-3xl p-7 sm:p-8 border-t-4 border-t-emerald-400 lg:col-span-2">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-400/15 border border-emerald-400/35 flex items-center justify-center text-emerald-400 text-xl shrink-0">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 data-i18n="volHeading" class="text-2xl font-heading font-extrabold text-white">العمل التطوعي وتأمين الفعاليات الكبرى</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-[#0A0E17]/80 border border-emerald-400/20 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-400/10 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-futbol text-lg"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="tech-mono text-[11px] font-semibold text-emerald-400 block mb-1">TOURNAMENT SECURITY</span>
+                                <p data-i18n="vol1" class="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed">أمن البطولة في كأس العالم قطر وكأس العالم للأندية</p>
+                            </div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-[#0A0E17]/80 border border-emerald-400/20 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-kit-medical text-lg"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="tech-mono text-[11px] font-semibold text-rose-400 block mb-1">QRCS VOLUNTEER</span>
+                                <p data-i18n="vol2" class="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed">متطوع بالهلال الأحمر القطري</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -693,8 +861,8 @@
                 trackSoftwareDesc: 'بناء منصات الويب وتطبيقات الجوال المتكاملة، وتصميم وكلاء الذكاء الاصطناعي وأنظمة الأتمتة السحابية.',
                 projectsHeading: 'الاختراعات السابقة، المنصات، والدراسات المستقبلية',
                 projectsSub: 'اضغط على أي بطاقة لاستعراض ورقة المواصفات الهندسية والبنية المعمارية والتقنية الكاملة.',
-                filterAll: 'الكل (14)',
-                filterHardware: 'الاختراعات والعتاد (6)',
+                filterAll: 'الكل (15)',
+                filterHardware: 'الاختراعات والعتاد (7)',
                 filterSoftware: 'البرمجيات ووكلاء AI (4)',
                 filterFuture: 'الدراسات المستقبلية (4)',
                 timelineHeading: 'مسار التطور الهندسي والابتكار',
@@ -707,6 +875,29 @@
                 tl3Desc: 'إطلاق منصة ريتشي كار لتشخيص OBD-II، منظومات العقارات والتجارة الإلكترونية، ووكلاء الأتمتة المستقلين.',
                 tl4Title: 'الدراسات المستقبلية والذكاء على الحافة',
                 tl4Desc: 'أبحاث مصفوفات الإنقاذ الحراري تحت الأنقاض، الواجهات العصبية التكيفية، وشبكات الاستشعار الشمسية المستقلة في قطر.',
+                navBackground: 'المؤهلات والتطوع',
+                trackSecurityTitle: 'الأمن السيبراني والبيانات',
+                trackSecurityDesc: 'حماية الأنظمة والشبكات، وتحليل البيانات لاستخلاص مؤشرات تدعم القرار.',
+                skillCyber: 'الأمن السيبراني',
+                skillNetwork: 'أمن الشبكات',
+                skillData: 'تحليل البيانات',
+                backgroundHeading: 'المؤهلات واللغات والعمل التطوعي',
+                backgroundSub: 'الخلفية الأكاديمية، واللغات التي أعمل بها، والمشاركة في تأمين الفعاليات الكبرى والعمل الإنساني في قطر.',
+                eduHeading: 'المؤهلات العلمية والأكاديمية',
+                edu1: 'خريج مدرسة تكوين المعلمين',
+                edu2: 'سنة ثانية جامعية — علوم رياضية وفيزيائية (MP)',
+                edu3: 'بكالوريا علوم تجريبية',
+                langHeading: 'اللغات',
+                langArabic: 'العربية',
+                langEnglish: 'الإنجليزية',
+                langFrench: 'الفرنسية',
+                langSpanish: 'الإسبانية',
+                levelNative: 'اللغة الأم',
+                levelEnglish: 'إنجليزية مهنية',
+                levelProficient: 'متمكن',
+                volHeading: 'العمل التطوعي وتأمين الفعاليات الكبرى',
+                vol1: 'أمن البطولة في كأس العالم قطر وكأس العالم للأندية',
+                vol2: 'متطوع بالهلال الأحمر القطري',
                 viewDetails: 'عرض ورقة المواصفات',
                 modalArchTitle: 'البنية الهندسية والتقنية',
                 modalHighlightsTitle: 'أبرز المزايا والقدرات',
@@ -767,8 +958,8 @@
                 trackSoftwareDesc: 'Production bilingual web platforms, cross-platform mobile apps, autonomous AI agents, and cloud API orchestration.',
                 projectsHeading: 'Past Inventions, Deployed Systems & Future Studies',
                 projectsSub: 'Select any card to inspect its complete engineering datasheet, architecture, and hardware/software stack.',
-                filterAll: 'All (14)',
-                filterHardware: 'Past Inventions & Hardware (6)',
+                filterAll: 'All (15)',
+                filterHardware: 'Past Inventions & Hardware (7)',
                 filterSoftware: 'Software & AI Systems (4)',
                 filterFuture: 'Future R&D & Studies (4)',
                 timelineHeading: 'R&D Evolution & Engineering Timeline',
@@ -781,6 +972,29 @@
                 tl3Desc: 'Launching Richie Car OBD-II diagnostics, enterprise real estate & e-commerce ecosystems, and autonomous AI workflows.',
                 tl4Title: 'Future R&D Studies & Edge Intelligence',
                 tl4Desc: 'Researching sub-rubble thermal rescue arrays, neuro-adaptive interfaces, and solar-LoRa environmental grids in Qatar.',
+                navBackground: 'Background',
+                trackSecurityTitle: 'Cybersecurity & Data',
+                trackSecurityDesc: 'Protecting systems and networks, and analyzing data to surface decision-ready insights.',
+                skillCyber: 'Cybersecurity',
+                skillNetwork: 'Network Security',
+                skillData: 'Data Analysis',
+                backgroundHeading: 'Education, Languages & Volunteering',
+                backgroundSub: 'Academic foundation, working languages, and service in major-event security and humanitarian work in Qatar.',
+                eduHeading: 'Education & Academic Background',
+                edu1: 'Teacher Training Institute Graduate',
+                edu2: '2nd Year University Studies — Mathematics & Physics (MP)',
+                edu3: 'Baccalaureate in Experimental Sciences',
+                langHeading: 'Languages',
+                langArabic: 'Arabic',
+                langEnglish: 'English',
+                langFrench: 'French',
+                langSpanish: 'Spanish',
+                levelNative: 'Native',
+                levelEnglish: 'Proficient',
+                levelProficient: 'Proficient',
+                volHeading: 'Volunteering & Major Events',
+                vol1: 'Tournament Security — FIFA World Cup Qatar & FIFA Club World Cup',
+                vol2: 'Active Volunteer — Qatar Red Crescent Society (QRCS)',
                 viewDetails: 'Open Technical Datasheet',
                 modalArchTitle: 'System Architecture & Engineering',
                 modalHighlightsTitle: 'Key Capabilities & Highlights',
@@ -815,9 +1029,9 @@
             }
         };
 
-        // Complete Bilingual Projects Dataset (14 Comprehensive Entries: 6 Hardware Inventions, 4 Software/AI, 4 Future Studies)
+        // Complete Bilingual Projects Dataset (15 Comprehensive Entries: 7 Hardware Inventions, 4 Software/AI, 4 Future Studies)
         const projectsData = [
-            // === A. PAST INVENTIONS & HARDWARE PROTOTYPES (6) ===
+            // === A. PAST INVENTIONS & HARDWARE PROTOTYPES (7) ===
             {
                 id: 'quantum-thermal',
                 track: 'hardware',
@@ -1009,6 +1223,38 @@
                     ]
                 },
                 stack: ['Solar MPPT Charging', 'LoRa Long-Range Telemetry', 'Hermetic IP68 Enclosure', 'GPS / IMU Sensors']
+            },
+            {
+                id: 'emf-radio-cleaner',
+                track: 'hardware',
+                icon: 'fa-radio',
+                badge: { ar: 'ابتكار وتطوير • تحويل راديو', en: 'Conceptual R&D • Radio Conversion' },
+                status: { ar: 'مشروع ابتكار وتطوير (مفهوم)', en: 'Conceptual R&D Project' },
+                title: {
+                    ar: 'جهاز ذكي لتنظيف المجال الكهرومغناطيسي (تحويل راديو عادي)',
+                    en: 'Smart Electromagnetic Field Cleaning Device (Radio Conversion)'
+                },
+                shortDesc: {
+                    ar: 'مشروع ابتكار وتطوير لتحويل راديو عادي إلى جهاز ذكي مخصص لتنظيف وتحسين المجال الكهرومغناطيسي.',
+                    en: 'Conceptual R&D project converting a conventional radio into a smart device designed to analyze and mitigate electromagnetic field (EMF) interference.'
+                },
+                architecture: {
+                    ar: 'يُعاد توظيف دائرة الاستقبال والهوائي في الراديو العادي لرصد مستويات التداخل الكهرومغناطيسي المحيط، مع إضافة متحكم دقيق يحلل الإشارة ويعرض القراءات، ودراسة مراحل ترشيح وتدريع لتقليل التداخل وتحسين المجال.',
+                    en: 'Repurposes the conventional radio\'s receiver stage and antenna to sense ambient electromagnetic interference, adds a microcontroller to analyze and display the readings, and explores filtering and shielding stages to reduce the interference.'
+                },
+                highlights: {
+                    ar: [
+                        'تحويل جهاز راديو تقليدي إلى منصة رصد وتحليل للمجال الكهرومغناطيسي.',
+                        'تحليل ذكي لمستويات التداخل وعرضها بشكل مفهوم للمستخدم.',
+                        'دراسة حلول ترشيح وتدريع لتنظيف وتحسين المجال الكهرومغناطيسي.'
+                    ],
+                    en: [
+                        'Turns an everyday analog radio into an EMF sensing and analysis platform.',
+                        'Smart analysis of interference levels with clear, readable output.',
+                        'Explores filtering and shielding approaches to mitigate EMF interference.'
+                    ]
+                },
+                stack: ['Analog Radio Conversion', 'RF / EMF Sensing', 'Microcontroller Analysis', 'Filtering & Shielding (Concept)']
             },
 
             // === B. DEPLOYED SOFTWARE & AI ARCHITECTURES (4) ===
