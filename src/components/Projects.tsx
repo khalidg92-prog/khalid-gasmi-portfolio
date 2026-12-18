@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ProjectModal from "@/components/ProjectModal";
+import TiltCard, { type GlowColor } from "@/components/TiltCard";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { countByTrack, projects } from "@/data/projects";
 import { TRACK_STYLES } from "@/lib/track-styles";
@@ -24,15 +25,19 @@ const FILTERS: {
 
 const VISIBLE_STACK = 3;
 
+const TRACK_GLOW: Record<ProjectTrack, GlowColor> = { hardware: "amber", software: "cyan", future: "purple" };
+
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p: Project) => void }) {
   const { t, lang, isRTL } = useLanguage();
   const s = TRACK_STYLES[project.track];
   const extra = project.stack.length - VISIBLE_STACK;
 
   return (
-    <article
+    <TiltCard
+      as="article"
+      glow={TRACK_GLOW[project.track]}
       onClick={() => onOpen(project)}
-      className={`glass-panel hover-lift ${s.hover} group flex cursor-pointer flex-col justify-between rounded-3xl p-6`}
+      className={`glass-panel hover-lift ${s.hover} group flex h-full cursor-pointer flex-col justify-between rounded-3xl p-6`}
     >
       <div>
         {project.image && (
@@ -101,7 +106,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p: Projec
           <i aria-hidden className={`fa-solid ${isRTL ? "fa-arrow-left" : "fa-arrow-right"}`} />
         </button>
       </div>
-    </article>
+    </TiltCard>
   );
 }
 

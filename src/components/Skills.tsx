@@ -1,13 +1,15 @@
 "use client";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import TiltCard, { type GlowColor } from "@/components/TiltCard";
 import { skillTracks, type SkillAccent, type SkillTrack } from "@/data/skills";
 
 const ACCENT: Record<
   SkillAccent,
-  { hover: string; topBorder: string; iconBox: string; pill: string; itemBorder: string; text: string }
+  { glow: GlowColor; hover: string; topBorder: string; iconBox: string; pill: string; itemBorder: string; text: string }
 > = {
   amber: {
+    glow: "amber",
     hover: "amber-hover",
     topBorder: "border-t-amber-gold",
     iconBox: "bg-amber-gold/15 border-amber-gold/35 text-amber-gold",
@@ -16,6 +18,7 @@ const ACCENT: Record<
     text: "text-amber-gold",
   },
   cyan: {
+    glow: "cyan",
     hover: "",
     topBorder: "border-t-cyber-cyan",
     iconBox: "bg-cyber-cyan/15 border-cyber-cyan/35 text-cyber-cyan",
@@ -24,6 +27,7 @@ const ACCENT: Record<
     text: "text-cyber-cyan",
   },
   emerald: {
+    glow: "emerald",
     hover: "emerald-hover",
     topBorder: "border-t-emerald-400",
     iconBox: "bg-emerald-400/15 border-emerald-400/35 text-emerald-400",
@@ -70,8 +74,10 @@ export default function Skills() {
           {[hardware, software].map((track) => {
             const a = ACCENT[track.accent];
             return (
-              <div
+              <TiltCard
                 key={track.id}
+                glow={a.glow}
+                maxTilt={4}
                 className={`glass-panel hover-lift ${a.hover} rounded-3xl border-t-4 p-7 sm:p-8 ${a.topBorder}`}
               >
                 <TrackHeader track={track} />
@@ -90,12 +96,14 @@ export default function Skills() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </TiltCard>
             );
           })}
 
           {/* Track 03: Cybersecurity & Data (localized skill names) */}
-          <div
+          <TiltCard
+            glow="emerald"
+            maxTilt={2.5}
             className={`glass-panel hover-lift ${ACCENT.emerald.hover} rounded-3xl border-t-4 p-7 sm:p-8 lg:col-span-2 ${ACCENT.emerald.topBorder}`}
           >
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
@@ -116,7 +124,7 @@ export default function Skills() {
                 ))}
               </ul>
             </div>
-          </div>
+          </TiltCard>
         </div>
       </div>
     </section>

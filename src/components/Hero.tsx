@@ -1,7 +1,21 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import SceneFallback from "@/components/SceneFallback";
 import { countByTrack, projects } from "@/data/projects";
+
+// Three.js stays out of the initial bundle and never runs on the server.
+const InventionScene3D = dynamic(() => import("@/components/InventionScene3D"), {
+  ssr: false,
+  loading: () => <SceneFallback />,
+});
+
+const CHANNELS = [
+  { label: "CYAN", color: "bg-[#06b6d4]", delay: "0s" },
+  { label: "EMERALD", color: "bg-[#10b981]", delay: "0.6s" },
+  { label: "GOLD", color: "bg-[#f59e0b]", delay: "1.2s" },
+];
 
 const pad = (n: number) => `${String(n).padStart(2, "0")}+`;
 
@@ -75,9 +89,30 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* System telemetry card */}
+          {/* 3D Invention Lab stage + system telemetry card */}
           <div className="lg:col-span-5">
-            <div className="glass-panel hover-lift relative overflow-hidden rounded-3xl border border-cyber-cyan/30 p-6 sm:p-8">
+            <div className="relative h-72 sm:h-96 lg:h-[25rem]">
+              <div className="pointer-events-none absolute inset-6 rounded-full bg-cyan-500/10 blur-3xl" />
+              <InventionScene3D />
+              <div
+                dir="ltr"
+                className="tech-mono pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 text-[10px] text-slate-400 sm:text-[11px]"
+              >
+                <span className="rounded-full border border-cyber-cyan/30 bg-[#0A0E17]/70 px-2.5 py-1 text-cyber-cyan backdrop-blur">
+                  INVENTION_CORE.3D {"//"} LIVE
+                </span>
+                <span className="flex items-center gap-2 rounded-full border border-white/10 bg-[#0A0E17]/70 px-2.5 py-1 backdrop-blur">
+                  {CHANNELS.map((c) => (
+                    <span key={c.label} className="flex items-center gap-1">
+                      <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${c.color}`} style={{ animationDelay: c.delay }} />
+                      <span className="hidden sm:inline">{c.label}</span>
+                    </span>
+                  ))}
+                </span>
+              </div>
+            </div>
+
+            <div className="glass-panel hover-lift relative z-10 -mt-14 overflow-hidden rounded-3xl border border-cyber-cyan/30 p-6 sm:-mt-20 sm:p-8">
               <div className="pointer-events-none absolute -top-16 -left-16 h-44 w-44 rounded-full bg-cyber-cyan/15 blur-3xl" />
               <div className="pointer-events-none absolute -right-16 -bottom-16 h-44 w-44 rounded-full bg-amber-gold/15 blur-3xl" />
 

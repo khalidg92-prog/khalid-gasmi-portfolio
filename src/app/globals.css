@@ -101,6 +101,62 @@ html[dir="ltr"] :is(h1, h2, h3, .font-heading) {
   box-shadow: 0 16px 36px -12px rgba(192, 132, 252, 0.18);
 }
 
+/* 3D tilt cards (TiltCard.tsx): Framer Motion owns `transform`, so keep CSS transitions off it. */
+.glass-panel.tilt-card {
+  position: relative;
+  transition-property: border-color, box-shadow, background-color;
+  will-change: transform;
+}
+.glass-panel.tilt-card.hover-lift:hover {
+  box-shadow:
+    0 18px 40px -14px rgba(var(--glow), 0.35),
+    0 0 0 1px rgba(var(--glow), 0.18);
+}
+/* Colour border-glow that follows the cursor (masked to the 1px border ring). */
+.tilt-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(var(--glow), 0.95),
+    rgba(var(--glow), 0.15) 45%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+/* Soft inner spotlight under the cursor. */
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--glow), 0.07), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.tilt-card:hover::before,
+.tilt-card:hover::after {
+  opacity: 1;
+}
+@media (hover: none) {
+  /* Touch screens: show a gentle static glow instead of a cursor-tracked one. */
+  .tilt-card::before {
+    opacity: 0.35;
+  }
+}
+
 /* Language proficiency meter: fills from the reading start in both directions (RTL & LTR). */
 .lang-meter > span {
   display: block;
