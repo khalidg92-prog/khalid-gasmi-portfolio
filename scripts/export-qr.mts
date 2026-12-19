@@ -87,7 +87,7 @@ try {
       for (let c = 0; c < 4; c++) down[(y * w + x) * 4 + c] = small.data[(y * step * small.width + x * step) * 4 + c];
   decode(down, w, w, `PNG downscaled to ${w}×${w}`);
 
-  const svg = readFileSync(svgFile, "utf8");
+  const svg = readFileSync(svgFile, "utf8").replace(/\r\n/g, "\n"); // tolerate CRLF checkouts
   if (svg !== qrSvgDocument(matrix)) throw new Error("SVG: file is stale, run npm run qr:export");
   const r = rasterizeSvg(svg);
   decode(r.data, r.side, r.side, "SVG");
