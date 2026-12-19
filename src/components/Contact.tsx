@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useToast } from "@/components/providers/ToastProvider";
@@ -143,6 +144,23 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
+
+            <Link
+              href="/qr"
+              className="glass-panel group flex items-center gap-4 rounded-3xl border border-white/10 p-5 transition-colors hover:border-cyber-cyan/50"
+            >
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#06b6d4]/20 via-[#10b981]/15 to-[#f59e0b]/20 text-xl text-white">
+                <i aria-hidden className="fa-solid fa-qrcode" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-extrabold text-white">{t.qrCardLink}</span>
+                <span className="block text-xs text-slate-400">{t.qrCardSub}</span>
+              </span>
+              <i
+                aria-hidden
+                className="fa-solid fa-arrow-right text-slate-500 transition-colors group-hover:text-cyber-cyan rtl:rotate-180"
+              />
+            </Link>
           </div>
 
           {/* Live bilingual message composer */}

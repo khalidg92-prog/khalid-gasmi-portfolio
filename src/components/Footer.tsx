@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export default function Footer() {
@@ -15,7 +16,13 @@ export default function Footer() {
           </span>
           <span>{t.footerRights}</span>
         </div>
-        <div className="tech-mono text-center text-slate-500">DOHA, QATAR {"//"} HARDWARE &amp; AI SYSTEMS</div>
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <Link href="/qr" className="inline-flex items-center gap-1.5 font-bold text-slate-300 transition-colors hover:text-cyber-cyan">
+            <i aria-hidden className="fa-solid fa-qrcode" />
+            <span>{t.qrCardLink}</span>
+          </Link>
+          <span className="tech-mono text-center text-slate-500">DOHA, QATAR {"//"} HARDWARE &amp; AI SYSTEMS</span>
+        </div>
       </div>
     </footer>
   );

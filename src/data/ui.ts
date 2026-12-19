@@ -88,6 +88,8 @@ const ar = {
   dispatchWaToast: "جاري فتح محادثة واتساب مع الرسالة الجاهزة...",
   dispatchEmailToast: "جاري فتح تطبيق البريد الإلكتروني...",
   footerRights: "— جميع الحقوق محفوظة © 2026",
+  qrCardLink: "بطاقة QR للمعرض",
+  qrCardSub: "امسح أو حمّل رمز QR حقيقي (PNG / SVG)",
 };
 
 export type UIStrings = typeof ar;
@@ -180,6 +182,8 @@ const en: UIStrings = {
   dispatchWaToast: "Opening WhatsApp with pre-filled message...",
   dispatchEmailToast: "Opening your default email client...",
   footerRights: "— All Rights Reserved © 2026",
+  qrCardLink: "Portfolio QR Card",
+  qrCardSub: "Scan or download a genuine QR code (PNG / SVG)",
 };
 
 export const ui: Record<Lang, UIStrings> = { ar, en };
