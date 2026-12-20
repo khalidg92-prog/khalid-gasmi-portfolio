@@ -4,8 +4,10 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import Projects from "@/components/Projects";
+import Services from "@/components/Services";
 import Skills from "@/components/Skills";
 import Timeline from "@/components/Timeline";
+import WhatsAppFab from "@/components/WhatsAppFab";
 
 export default function Home() {
   return (
@@ -13,6 +15,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Services />
         <Skills />
         <Projects />
         <Timeline />
@@ -20,6 +23,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppFab />
     </>
   );
 }

@@ -87,16 +87,6 @@ export default function Contact() {
       copyHover: "hover:bg-emerald-500",
       external: true,
     },
-    {
-      label: t.labelPhone2,
-      icon: "fa-solid fa-phone text-base",
-      iconBox: "bg-amber-gold/10 text-amber-gold",
-      href: `tel:${CONTACT.phone2Tel}`,
-      display: CONTACT.phone2Display,
-      linkHover: "hover:text-amber-gold",
-      copyHover: "hover:bg-amber-gold",
-      external: false,
-    },
   ];
 
   return (

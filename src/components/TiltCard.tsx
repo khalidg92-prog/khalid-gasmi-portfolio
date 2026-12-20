@@ -3,7 +3,7 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import type { CSSProperties, MouseEventHandler, PointerEvent, ReactNode } from "react";
 
-export type GlowColor = "cyan" | "amber" | "emerald" | "purple";
+export type GlowColor = "cyan" | "amber" | "emerald" | "purple" | "gold";
 
 /** RGB triplets consumed by the .tilt-card glow CSS (globals.css). */
 const GLOW_RGB: Record<GlowColor, string> = {
@@ -11,6 +11,7 @@ const GLOW_RGB: Record<GlowColor, string> = {
   amber: "245, 158, 11",
   emerald: "16, 185, 129",
   purple: "192, 132, 252",
+  gold: "240, 176, 62",
 };
 
 const ELEMENTS = { div: motion.div, article: motion.article, li: motion.li } as const;

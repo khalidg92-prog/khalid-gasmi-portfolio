@@ -5,6 +5,9 @@
   --color-slate-card: #111827;
   --color-cyber-cyan: #00f0ff;
   --color-amber-gold: #ffb800;
+  /* Services / CTA brand palette */
+  --color-midnight: #0e1129;
+  --color-metal-gold: #f0b03e;
 
   /* next/font exposes --nf-* variables on <html> (see layout.tsx). */
   --font-cairo: var(--nf-cairo), "Cairo", sans-serif;
@@ -95,6 +98,15 @@ html[dir="ltr"] :is(h1, h2, h3, .font-heading) {
 .glass-panel.hover-lift.emerald-hover:hover {
   border-color: rgba(52, 211, 153, 0.45);
   box-shadow: 0 16px 36px -12px rgba(52, 211, 153, 0.18);
+}
+.glass-panel.hover-lift.gold-hover:hover {
+  border-color: rgba(240, 176, 62, 0.5);
+  box-shadow: 0 16px 36px -12px rgba(240, 176, 62, 0.2);
+}
+/* Navy glass variant for the Services section (overrides the slate .glass-panel fill). */
+.glass-panel.glass-navy {
+  background: rgba(14, 17, 41, 0.72);
+  border-color: rgba(240, 176, 62, 0.16);
 }
 .glass-panel.hover-lift.purple-hover:hover {
   border-color: rgba(192, 132, 252, 0.45);

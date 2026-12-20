@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const LINKS = [
   { href: "#about", key: "navAbout" },
+  { href: "#services", key: "navServices" },
   { href: "#skills", key: "navSkills" },
   { href: "#projects", key: "navProjects" },
   { href: "#background", key: "navBackground" },
