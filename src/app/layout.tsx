@@ -4,6 +4,7 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { ToastProvider } from "@/components/providers/ToastProvider";
+import { countByTrack, projects } from "@/data/projects";
 import { CONTACT, SITE_URL } from "@/data/site";
 import { LANG_BOOT_SCRIPT } from "@/lib/lang-boot";
 
@@ -19,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({ variable: "--nf-jetbrains-mono", subsets:
 
 const title = "KHALID GASMI | خاليد كاسمي — Inventor & Full-Stack AI Architect";
 const description =
-  "Inventor, embedded systems engineer and full-stack AI architect in Doha, Qatar — 16+ projects including 7+ hardware R&D inventions, multi-agent AI platforms like the J ONE Virtual AI Office, PropTech and e-commerce systems. | مخترع ومهندس أنظمة مدمجة ومعماري برمجيات الذكاء الاصطناعي في قطر.";
+  `Inventor, embedded systems engineer and full-stack AI architect in Doha, Qatar — ${projects.length}+ projects including ${countByTrack("hardware")}+ hardware R&D inventions, multi-agent AI platforms like the J ONE Virtual AI Office, PropTech and e-commerce systems. | مخترع ومهندس أنظمة مدمجة ومعماري برمجيات الذكاء الاصطناعي في قطر.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -1,8 +1,9 @@
 import type { Project, ProjectTrack } from "@/lib/types";
 
 /**
- * Complete bilingual projects dataset — 16 entries:
- * 7 hardware inventions, 5 software / AI platforms, 4 future R&D studies.
+ * Complete bilingual projects dataset — 19 entries:
+ * 7 hardware inventions, 8 software / AI platforms, 4 future R&D studies.
+ * All counters on the site (hero, filters, metadata, OG image, /qr) are computed from this array.
  */
 export const projects: Project[] = [
   // === A. PAST INVENTIONS & HARDWARE PROTOTYPES (7) ===
@@ -231,7 +232,7 @@ export const projects: Project[] = [
     stack: ["Analog Radio Conversion", "RF / EMF Sensing", "Microcontroller Analysis", "Filtering & Shielding (Concept)"],
   },
 
-  // === B. DEPLOYED SOFTWARE & AI ARCHITECTURES (5) ===
+  // === B. DEPLOYED SOFTWARE & AI ARCHITECTURES (8) ===
   {
     id: "jone-virtual-ai-office",
     track: "software",
@@ -405,6 +406,102 @@ export const projects: Project[] = [
       ],
     },
     stack: ["Browser Automation", "LLM Agent Workflows", "Automated Scheduling", "CRM Sync APIs"],
+  },
+  {
+    id: "madar-educational-os",
+    track: "software",
+    icon: "fa-school-lock",
+    badge: { ar: "تقنيات التعليم • قطر", en: "Education Tech • Qatar" },
+    status: { ar: "نظام تشغيل تعليمي آمن", en: "Secure Educational OS" },
+    title: { ar: "نظام مدار التعليمي", en: "Madar Educational OS" },
+    shortDesc: {
+      ar: "نظام تشغيل تعليمي مستقل ومقفل مخصص للمدارس في قطر، مبرمج بلغة «حمد» العربية لتشغيل التطبيقات التعليمية داخل بيئات معزولة وآمنة دون وصول غير مصرح به للإنترنت أو ملفات النظام.",
+      en: "A standalone, locked-down educational operating system built for schools in Qatar, engineered in the custom Arabic systems language Hamad to run learning apps in isolated, secure sandboxes without unauthorized internet or system-file access.",
+    },
+    architecture: {
+      ar: "نظام تشغيل مستقل مبني بلغة «حمد» البرمجية العربية، يشغّل كل تطبيق تعليمي داخل بيئة معزولة (Sandbox) خاصة به، ويمنع افتراضياً أي وصول غير مصرح به إلى الإنترنت أو ملفات النظام، ليبقى الجهاز مقفلاً ومخصصاً للتعلم فقط.",
+      en: "A standalone operating system written in the Arabic systems language Hamad. Each learning app runs inside its own isolated sandbox, and unauthorized internet or system-file access is denied by default, keeping school devices locked down and dedicated to learning.",
+    },
+    highlights: {
+      ar: [
+        "نظام تشغيل تعليمي مستقل ومقفل مصمم للمدارس في قطر.",
+        "تشغيل كل تطبيق تعليمي داخل بيئة معزولة وآمنة.",
+        "منع الوصول غير المصرح به إلى الإنترنت وملفات النظام.",
+        "مبرمج بالكامل بلغة «حمد» العربية للبرمجة.",
+      ],
+      en: [
+        "Standalone, locked-down operating system designed for schools in Qatar.",
+        "Every learning app runs in its own isolated, secure sandbox.",
+        "Blocks unauthorized internet and system-file access.",
+        "Engineered end-to-end in the Arabic systems language Hamad.",
+      ],
+    },
+    stack: ["Educational OS", "Sandboxed Security", "Hamad Language", "Qatar EdTech"],
+  },
+  {
+    id: "hamad-systems-language",
+    track: "software",
+    icon: "fa-terminal",
+    badge: { ar: "تصميم لغات البرمجة", en: "Language Design" },
+    status: { ar: "لغة برمجة نظم عربية", en: "Arabic Systems Language" },
+    title: { ar: "لغة حمد البرمجية", en: "Hamad Systems Language" },
+    shortDesc: {
+      ar: "لغة برمجة نظم عربية صُممت خصيصاً لنظام «مدار»، تفرض قيوداً أمنية صارمة وتضمن تشغيل التطبيقات داخل بيئات معزولة وآمنة.",
+      en: "A custom Arabic systems programming language designed specifically for Madar, enforcing strict security constraints and isolated runtime execution for educational and embedded applications.",
+    },
+    architecture: {
+      ar: "لغة برمجة نظم بكلمات عربية صُممت مع نظام «مدار»، تُفرض فيها القيود الأمنية على مستوى اللغة نفسها، ويعمل كل برنامج داخل بيئة تشغيل معزولة، مما يجعلها مناسبة للتطبيقات التعليمية والأنظمة المدمجة.",
+      en: "An Arabic-keyword systems programming language co-designed with Madar. Security constraints are enforced by the language itself and every program executes in an isolated runtime, making it suitable for educational and embedded applications.",
+    },
+    highlights: {
+      ar: [
+        "لغة برمجة نظم بصياغة عربية مصممة لنظام «مدار».",
+        "قيود أمنية صارمة مفروضة على مستوى اللغة.",
+        "تشغيل معزول للبرامج يمنع الوصول غير المصرح به.",
+        "موجهة للتطبيقات التعليمية والأنظمة المدمجة.",
+      ],
+      en: [
+        "Arabic-syntax systems language built for the Madar OS.",
+        "Strict security constraints enforced at the language level.",
+        "Isolated runtime execution that blocks unauthorized access.",
+        "Targets educational and embedded applications.",
+      ],
+    },
+    stack: ["Arabic Systems Language", "Security Constraints", "Isolated Runtime", "Language Design"],
+  },
+  {
+    id: "paperclip-agent-orchestration",
+    track: "software",
+    icon: "fa-diagram-project",
+    badge: { ar: "تنسيق وكلاء الذكاء الاصطناعي", en: "Multi-Agent Orchestration" },
+    status: { ar: "خادم مخصص مستضاف ذاتياً", en: "Self-Hosted on a Dedicated Server" },
+    title: {
+      ar: "بناء وإدارة وكلاء الذكاء الاصطناعي عبر Paperclip",
+      en: "Paperclip Multi-Agent Orchestration",
+    },
+    shortDesc: {
+      ar: "منظومة تشغيل وإدارة وكلاء الذكاء الاصطناعي عبر Paperclip على خادم مخصص مع ربط الـ webhooks والأنظمة التشغيلية لأتمتة المهام العقارية والتسويقية وخدمة التطبيقات في الخلفية.",
+      en: "Self-hosted Paperclip agent orchestration running on a dedicated server (with webhook pipelines and operational integrations) to coordinate specialized AI agents supporting real estate, lead generation, and automated workflows.",
+    },
+    architecture: {
+      ar: "منصة Paperclip مستضافة ذاتياً على خادم مخصص، تنسّق فريقاً من وكلاء الذكاء الاصطناعي المتخصصين، وتستقبل الأحداث عبر مسارات webhooks، وترتبط بالأنظمة التشغيلية لتنفيذ المهام العقارية والتسويقية وخدمة التطبيقات في الخلفية.",
+      en: "A self-hosted Paperclip deployment on a dedicated server coordinates a team of specialized AI agents. Webhook pipelines feed events in, and operational integrations let the agents run real-estate, lead-generation and background application workflows.",
+    },
+    highlights: {
+      ar: [
+        "استضافة ذاتية لمنصة Paperclip على خادم مخصص.",
+        "تنسيق وكلاء ذكاء اصطناعي متخصصين في مهام مختلفة.",
+        "مسارات webhooks وربط مع الأنظمة التشغيلية.",
+        "أتمتة المهام العقارية والتسويقية واستقطاب العملاء.",
+      ],
+      en: [
+        "Self-hosted Paperclip orchestration on a dedicated server.",
+        "Coordinates specialized AI agents across different roles.",
+        "Webhook pipelines and operational system integrations.",
+        "Automates real-estate, marketing and lead-generation workflows.",
+      ],
+    },
+    stack: ["Paperclip", "AI Agents", "Server Orchestration", "Webhooks & Automation"],
   },
 
   // === C. FUTURE R&D STUDIES & FRONTIER CONCEPTS 2026–2030 (4) ===

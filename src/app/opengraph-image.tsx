@@ -1,4 +1,7 @@
 import { ImageResponse } from "next/og";
+import { countByTrack, projects } from "@/data/projects";
+
+const pad = (n: number) => `${String(n).padStart(2, "0")}+`;
 
 export const alt = "Khalid Gasmi — Inventor & Full-Stack AI Architect, Doha, Qatar";
 export const size = { width: 1200, height: 630 };
@@ -6,8 +9,8 @@ export const contentType = "image/png";
 
 export default function OpengraphImage() {
   const stats = [
-    { value: "16+", label: "Projects & R&D Studies", color: "#00F0FF" },
-    { value: "07+", label: "Hardware Inventions", color: "#FFB800" },
+    { value: pad(projects.length), label: "Projects & R&D Studies", color: "#00F0FF" },
+    { value: pad(countByTrack("hardware")), label: "Hardware Inventions", color: "#FFB800" },
     { value: "AI", label: "Multi-Agent Platforms", color: "#C084FC" },
   ];
 
