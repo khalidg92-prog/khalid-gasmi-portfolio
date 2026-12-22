@@ -20,3 +20,17 @@ export function generalMessage(lang: Lang) {
   const en = "Hello Khalid Gasmi, I'd like to discuss a project.";
   return lang === "ar" ? `${ar}\n${en}` : `${en}\n${ar}`;
 }
+
+/** Opening line for the /madar page, so these chats are easy to spot and count. */
+export function madarMessage(lang: Lang) {
+  const ar = "بخصوص مدار: أرغب في اجتماع لمدرستنا.\nاسم المدرسة: \nالمنصب: ";
+  const en = "About Madar: I'd like a meeting for our school.\nSchool: \nPosition: ";
+  return lang === "ar" ? ar : en;
+}
+
+/** Opening line for the /hamad page. */
+export function hamadMessage(lang: Lang) {
+  const ar = "بخصوص حمد: أرغب في الاطلاع على اللغة.\nالاسم والجهة: ";
+  const en = "About Hamad: I'd like to take a closer look at the language.\nName and organisation: ";
+  return lang === "ar" ? ar : en;
+}
