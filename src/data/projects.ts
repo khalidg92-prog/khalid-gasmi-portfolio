@@ -415,28 +415,29 @@ export const projects: Project[] = [
     status: { ar: "نظام تشغيل تعليمي آمن", en: "Secure Educational OS" },
     title: { ar: "نظام مدار التعليمي", en: "Madar Educational OS" },
     shortDesc: {
-      ar: "نظام تشغيل تعليمي مستقل ومقفل مخصص للمدارس في قطر، مبرمج بلغة «حمد» العربية لتشغيل التطبيقات التعليمية داخل بيئات معزولة وآمنة دون وصول غير مصرح به للإنترنت أو ملفات النظام.",
-      en: "A standalone, locked-down educational operating system built for schools in Qatar, engineered in the custom Arabic systems language Hamad to run learning apps in isolated, secure sandboxes without unauthorized internet or system-file access.",
+      ar: "نظام تشغيل تعليمي مقفل للمدارس في قطر، يشغّل التطبيقات التعليمية داخل بيئات معزولة دون وصول غير مصرح به للإنترنت أو ملفات النظام. تطبيق الطالب فيه مكتوب بلغة «حمد» العربية.",
+      en: "A locked-down educational operating system for schools in Qatar that runs learning apps in isolated sandboxes without unauthorized internet or system-file access. Its student app is written in Hamad, an Arabic programming language.",
     },
     architecture: {
-      ar: "نظام تشغيل مستقل مبني بلغة «حمد» البرمجية العربية، يشغّل كل تطبيق تعليمي داخل بيئة معزولة (Sandbox) خاصة به، ويمنع افتراضياً أي وصول غير مصرح به إلى الإنترنت أو ملفات النظام، ليبقى الجهاز مقفلاً ومخصصاً للتعلم فقط.",
-      en: "A standalone operating system written in the Arabic systems language Hamad. Each learning app runs inside its own isolated sandbox, and unauthorized internet or system-file access is denied by default, keeping school devices locked down and dedicated to learning.",
+      ar: "نظام تشغيل مقفل، تطبيق الطالب فيه مكتوب بلغة «حمد» البرمجية العربية. يشغّل كل تطبيق تعليمي داخل بيئة معزولة (Sandbox) خاصة به، ويمنع افتراضياً أي وصول غير مصرح به إلى الإنترنت أو ملفات النظام، ليبقى الجهاز مقفلاً ومخصصاً للتعلم فقط.",
+      en: "A locked-down operating system whose student app is written in the Arabic programming language Hamad. Each learning app runs inside its own isolated sandbox, and unauthorized internet or system-file access is denied by default, keeping school devices locked down and dedicated to learning.",
     },
     highlights: {
       ar: [
         "نظام تشغيل تعليمي مستقل ومقفل مصمم للمدارس في قطر.",
         "تشغيل كل تطبيق تعليمي داخل بيئة معزولة وآمنة.",
         "منع الوصول غير المصرح به إلى الإنترنت وملفات النظام.",
-        "مبرمج بالكامل بلغة «حمد» العربية للبرمجة.",
+        "تطبيق الطالب مكتوب بلغة «حمد» البرمجية العربية.",
       ],
       en: [
         "Standalone, locked-down operating system designed for schools in Qatar.",
         "Every learning app runs in its own isolated, secure sandbox.",
         "Blocks unauthorized internet and system-file access.",
-        "Engineered end-to-end in the Arabic systems language Hamad.",
+        "Student app written in the Arabic programming language Hamad.",
       ],
     },
     stack: ["Educational OS", "Sandboxed Security", "Hamad Language", "Qatar EdTech"],
+    pagePath: "/madar",
   },
   {
     id: "hamad-systems-language",
@@ -468,6 +469,7 @@ export const projects: Project[] = [
       ],
     },
     stack: ["Arabic Systems Language", "Security Constraints", "Isolated Runtime", "Language Design"],
+    pagePath: "/hamad",
   },
   {
     id: "paperclip-agent-orchestration",

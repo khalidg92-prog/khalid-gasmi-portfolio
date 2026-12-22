@@ -26,4 +26,6 @@ export interface Project {
   stack: string[];
   image?: ProjectImage;
   liveUrl?: string;
+  /** Path of the project's own page on this site, e.g. "/madar". */
+  pagePath?: string;
 }

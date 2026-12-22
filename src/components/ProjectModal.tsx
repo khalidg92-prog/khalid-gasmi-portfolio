@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { TRACK_STYLES } from "@/lib/track-styles";
@@ -166,6 +167,16 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
               <div className="flex flex-wrap items-center gap-3">
+                {project.pagePath && (
+                  <Link
+                    href={project.pagePath}
+                    onClick={onClose} // the page state survives navigation, so "Back" would reopen the dialog
+                    className={`font-heading flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-extrabold text-obsidian transition-all hover:brightness-110 ${s.bg}`}
+                  >
+                    <i aria-hidden className="fa-solid fa-file-lines" />
+                    <span>{t.projectPage}</span>
+                  </Link>
+                )}
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
@@ -181,7 +192,7 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
                   href="#contact"
                   onClick={onClose}
                   className={
-                    project.liveUrl
+                    project.liveUrl || project.pagePath
                       ? "font-heading flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-all hover:border-cyber-cyan/60"
                       : `font-heading flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-extrabold text-obsidian transition-all hover:opacity-90 ${s.bg}`
                   }

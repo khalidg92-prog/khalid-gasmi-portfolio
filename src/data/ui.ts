@@ -66,6 +66,7 @@ const ar = {
   modalStackTitle: "التقنيات والمكونات المستخدمة",
   modalScreenshotTitle: "لقطة من المنصة",
   modalLive: "زيارة المنصة المباشرة",
+  projectPage: "افتح صفحة المشروع",
   modalCta: "اطلب عرضاً أو ناقش البحث",
   modalClose: "إغلاق",
 
@@ -166,6 +167,7 @@ const en: UIStrings = {
   modalStackTitle: "Hardware, Software & Research Stack",
   modalScreenshotTitle: "Platform Screenshot",
   modalLive: "Open Live Platform",
+  projectPage: "Open project page",
   modalCta: "Discuss This System / Study",
   modalClose: "Close",
 

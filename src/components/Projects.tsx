@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ProjectModal from "@/components/ProjectModal";
 import TiltCard, { type GlowColor } from "@/components/TiltCard";
@@ -97,6 +98,17 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p: Projec
           )}
         </ul>
 
+        {project.pagePath && (
+          <Link
+            href={project.pagePath}
+            onClick={(e) => e.stopPropagation()}
+            aria-label={`${t.projectPage}: ${project.title[lang]}`}
+            className={`font-heading mb-2.5 flex w-full items-center justify-between rounded-xl px-4 py-3 text-xs font-extrabold text-obsidian transition-all hover:brightness-110 sm:text-sm ${s.bg}`}
+          >
+            <span>{t.projectPage}</span>
+            <i aria-hidden className="fa-solid fa-file-lines" />
+          </Link>
+        )}
         <button
           type="button"
           aria-haspopup="dialog"
