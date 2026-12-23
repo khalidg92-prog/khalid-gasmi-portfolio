@@ -49,7 +49,8 @@ function Phone({ shot, sizes, className = "" }: { shot: ProjectImage; sizes: str
     >
       <div className="absolute left-1/2 top-2.5 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-black/70" />
       <div className="relative aspect-[720/1303] overflow-hidden rounded-[1.2rem] bg-[#0A0E17]">
-        <Image src={shot.src} alt={shot.alt[lang]} fill sizes={sizes} className="object-cover" />
+        {/* Pre-optimized 720px WebP files: served as-is (no /_next/image transformation needed). */}
+        <Image src={shot.src} alt={shot.alt[lang]} fill sizes={sizes} unoptimized className="object-cover" />
       </div>
     </div>
   );
@@ -62,6 +63,7 @@ export function AppCardPreview({ screens, icon }: { screens: ProjectImage[]; ico
       {icon && (
         <Image
           src={icon}
+          unoptimized
           alt=""
           width={48}
           height={48}
