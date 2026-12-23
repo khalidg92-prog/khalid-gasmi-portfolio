@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { AppScreens, GooglePlayBadge } from "@/components/AppShowcase";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { TRACK_STYLES } from "@/lib/track-styles";
 import type { Project } from "@/lib/types";
@@ -71,7 +72,7 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
         aria-modal="true"
         aria-labelledby="project-modal-title"
         className={`modal-box glass-panel relative max-h-[90vh] w-full overflow-y-auto rounded-3xl p-5 shadow-2xl sm:p-8 ${
-          project?.image ? "max-w-3xl" : "max-w-2xl"
+          project?.image || project?.screens ? "max-w-3xl" : "max-w-2xl"
         } ${s.modalBorder}`}
       >
         <button
@@ -102,7 +103,18 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
                 {project.title[lang]}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.shortDesc[lang]}</p>
+              {project.playStoreUrl && <GooglePlayBadge href={project.playStoreUrl} className="mt-4" />}
             </div>
+
+            {project.screens && (
+              <figure className="space-y-3">
+                <figcaption className="flex items-center gap-2 text-xs font-bold tracking-wider text-slate-400 uppercase">
+                  <i aria-hidden className={`fa-solid fa-mobile-screen-button ${s.text}`} />
+                  {t.modalScreensTitle}
+                </figcaption>
+                <AppScreens screens={project.screens} />
+              </figure>
+            )}
 
             {project.image && (
               <figure className="space-y-2">

@@ -1,8 +1,8 @@
 import type { Project, ProjectTrack } from "@/lib/types";
 
 /**
- * Complete bilingual projects dataset — 19 entries:
- * 7 hardware inventions, 8 software / AI platforms, 4 future R&D studies.
+ * Complete bilingual projects dataset — 20 entries:
+ * 7 hardware inventions, 9 software / AI platforms, 4 future R&D studies.
  * All counters on the site (hero, filters, metadata, OG image, /qr) are computed from this array.
  */
 export const projects: Project[] = [
@@ -232,7 +232,71 @@ export const projects: Project[] = [
     stack: ["Analog Radio Conversion", "RF / EMF Sensing", "Microcontroller Analysis", "Filtering & Shielding (Concept)"],
   },
 
-  // === B. DEPLOYED SOFTWARE & AI ARCHITECTURES (8) ===
+  // === B. DEPLOYED SOFTWARE & AI ARCHITECTURES (9) ===
+  {
+    id: "jone-real-estate-app",
+    track: "software",
+    icon: "fa-mobile-screen-button",
+    badge: { ar: "تطبيق جوال منشور • Flutter", en: "Published Mobile App • Flutter" },
+    status: { ar: "منشور على Google Play — J ONE Real Estate، قطر", en: "Live on Google Play — J ONE Real Estate, Qatar" },
+    title: {
+      ar: "تطبيق جي ون العقاري (J ONE Real Estate) على Google Play",
+      en: "J ONE Real Estate — Android App on Google Play",
+    },
+    shortDesc: {
+      ar: "تطبيق عقاري ثنائي اللغة (عربي / إنجليزي) منشور رسمياً على متجر Google Play لشركة J ONE Real Estate في قطر: تصفح العقارات والمشاريع على المخطط، حاسبات التمويل والعائد، حفظ المفضلة، وحجز المعاينات مباشرة.",
+      en: "Bilingual (Arabic / English) real estate app officially published on Google Play for J ONE Real Estate in Qatar: browse properties and off-plan projects, mortgage & yield calculators, saved favorites, and direct viewing bookings.",
+    },
+    architecture: {
+      ar: "تطبيق Flutter بإدارة حالة Riverpod وتوجيه go_router، يقرأ العقارات والوسائط مباشرة من Supabase (PostgreSQL) عبر عروض عامة ودوال RPC محمية بحدود معدل الطلبات لحجز المعاينات وطلبات العقارات. المفضلة والإعدادات تُحفظ محلياً على الجهاز دون حسابات مستخدمين، مع روابط تطبيق Android موثقة (App Links) لنطاق j‑onerealty.com، وبناء وتوقيع آلي عبر Codemagic CI لرفع حزم AAB إلى Google Play.",
+      en: "Flutter app with Riverpod state and go_router navigation, reading listings and media straight from Supabase (PostgreSQL) through public views and rate-limited RPCs for viewing bookings and property requests. Favorites and settings stay on the device with no user accounts, verified Android App Links tie the app to j-onerealty.com, and Codemagic CI builds and signs the AAB for Google Play.",
+    },
+    highlights: {
+      ar: [
+        "منشور رسمياً على متجر Google Play باسم المطوّر KHALID GASMI (الحزمة qa.jone.app).",
+        "واجهة عربية (RTL) وإنجليزية كاملة مع التبديل الفوري بين اللغتين.",
+        "بحث وتصفية العقارات والمشاريع على المخطط، مع معرض صور وتفاصيل السعر والدفعة الأولى.",
+        "حجز المعاينات بمواعيد متاحة لحظياً بتوقيت قطر، وتواصل مباشر عبر واتساب.",
+        "خصوصية بالتصميم: لا حسابات ولا أدوات تتبع أو تحليلات، والمفضلة محفوظة على الجهاز فقط.",
+      ],
+      en: [
+        "Officially published on Google Play under developer KHALID GASMI (package qa.jone.app).",
+        "Full Arabic (RTL) and English interface with instant language switching.",
+        "Property and off-plan project search & filters, photo galleries, price and down-payment details.",
+        "Viewing bookings against live available slots in Qatar time, plus direct WhatsApp inquiries.",
+        "Privacy by design: no accounts, no analytics or tracking SDKs, favorites stored on the device only.",
+      ],
+    },
+    stack: ["Flutter", "Supabase", "Riverpod", "Android App Links", "Codemagic CI", "Bilingual (AR/EN)"],
+    playStoreUrl: "https://play.google.com/store/apps/details?id=qa.jone.app",
+    appIcon: "/images/jone-app/icon.webp",
+    screens: [
+      {
+        src: "/images/jone-app/screen-1.webp",
+        width: 720,
+        height: 1303,
+        alt: { ar: "الشاشة الرئيسية لتطبيق J ONE: البحث وتصفح العقارات في قطر", en: "J ONE app home screen: search and browse properties in Qatar" },
+      },
+      {
+        src: "/images/jone-app/screen-2.webp",
+        width: 720,
+        height: 1303,
+        alt: { ar: "شاشة البحث في تطبيق J ONE مع بطاقات العقارات", en: "J ONE app search screen with property cards" },
+      },
+      {
+        src: "/images/jone-app/screen-3.webp",
+        width: 720,
+        height: 1303,
+        alt: { ar: "صفحة تفاصيل العقار مع السعر والدفعة الأولى", en: "Property details page with price and down payment" },
+      },
+      {
+        src: "/images/jone-app/screen-4.webp",
+        width: 720,
+        height: 1303,
+        alt: { ar: "شاشة حجز معاينة باختيار اليوم والوقت", en: "Book-a-viewing screen with day and time selection" },
+      },
+    ],
+  },
   {
     id: "jone-virtual-ai-office",
     track: "software",

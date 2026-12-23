@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AppCardPreview, GooglePlayBadge } from "@/components/AppShowcase";
 import ProjectModal from "@/components/ProjectModal";
 import TiltCard, { type GlowColor } from "@/components/TiltCard";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -41,7 +42,19 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p: Projec
       className={`glass-panel hover-lift ${s.hover} group flex h-full cursor-pointer flex-col justify-between rounded-3xl p-6`}
     >
       <div>
-        {project.image && (
+        {project.screens && (
+          <div className="relative -mx-1 mb-5 aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-[#0A0E17]">
+            <AppCardPreview screens={project.screens} icon={project.appIcon} />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-[#0A0E17] to-transparent" />
+            {project.playStoreUrl && (
+              <span className="absolute start-3 top-3 z-10 flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-[#0A0E17]/85 px-2.5 py-1 text-[11px] font-bold text-emerald-400 backdrop-blur">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                {t.playLiveBadge}
+              </span>
+            )}
+          </div>
+        )}
+        {project.image && !project.screens && (
           <div className="relative -mx-1 mb-5 aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-[#0A0E17]">
             <Image
               src={project.image.src}
@@ -98,6 +111,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p: Projec
           )}
         </ul>
 
+        {project.playStoreUrl && <GooglePlayBadge href={project.playStoreUrl} className="mb-2.5" />}
         {project.pagePath && (
           <Link
             href={project.pagePath}

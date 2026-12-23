@@ -48,6 +48,9 @@ const ar = {
   filterFuture: "الدراسات المستقبلية",
   filterAria: "تصفية المشاريع حسب المسار",
   liveBadge: "منشور مباشرة",
+  playLiveBadge: "منشور على Google Play",
+  playBadgeTop: "متوفر على",
+  playBadgeAria: "حمّل التطبيق من Google Play",
 
   timelineHeading: "مسار التطور الهندسي والابتكار",
   timelineSub:
@@ -65,6 +68,7 @@ const ar = {
   modalHighlightsTitle: "أبرز المزايا والقدرات",
   modalStackTitle: "التقنيات والمكونات المستخدمة",
   modalScreenshotTitle: "لقطة من المنصة",
+  modalScreensTitle: "لقطات من التطبيق على Google Play",
   modalLive: "زيارة المنصة المباشرة",
   projectPage: "افتح صفحة المشروع",
   modalCta: "اطلب عرضاً أو ناقش البحث",
@@ -149,6 +153,9 @@ const en: UIStrings = {
   filterFuture: "Future R&D & Studies",
   filterAria: "Filter projects by track",
   liveBadge: "Live",
+  playLiveBadge: "Live on Google Play",
+  playBadgeTop: "Available on",
+  playBadgeAria: "Get the app on Google Play",
 
   timelineHeading: "R&D Evolution & Engineering Timeline",
   timelineSub:
@@ -166,6 +173,7 @@ const en: UIStrings = {
   modalHighlightsTitle: "Key Capabilities & Highlights",
   modalStackTitle: "Hardware, Software & Research Stack",
   modalScreenshotTitle: "Platform Screenshot",
+  modalScreensTitle: "App Screenshots from Google Play",
   modalLive: "Open Live Platform",
   projectPage: "Open project page",
   modalCta: "Discuss This System / Study",

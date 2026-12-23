@@ -28,4 +28,10 @@ export interface Project {
   liveUrl?: string;
   /** Path of the project's own page on this site, e.g. "/madar". */
   pagePath?: string;
+  /** Published mobile app: its Google Play listing (shows the Play badge and "Live on Google Play"). */
+  playStoreUrl?: string;
+  /** App icon shown beside the phone screenshots. */
+  appIcon?: string;
+  /** Portrait phone screenshots, shown in device frames instead of `image`. */
+  screens?: ProjectImage[];
 }
