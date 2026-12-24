@@ -201,6 +201,10 @@ html[dir="rtl"] .lang-meter > span {
   display: inline-block;
   white-space: pre;
 }
+/* Keep each part in order: English names must not pull the Arabic price out of place. */
+.announce-link > span {
+  unicode-bidi: isolate;
+}
 .announce-link:hover {
   text-decoration: underline #f0b03e;
   text-underline-offset: 0.35em;
