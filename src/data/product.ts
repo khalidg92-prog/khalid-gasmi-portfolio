@@ -50,21 +50,3 @@ export const crmProduct = {
   image: ProjectImage;
   [key: string]: unknown;
 };
-
-/** Announcement bar text, split into gold and white parts (joined, they form the full sentence). */
-export const crmAnnouncement: Record<"ar" | "en", readonly { text: string; gold?: boolean }[]> = {
-  ar: [
-    { text: "جديد: ", gold: true },
-    { text: "قالب Qatar Real Estate CRM — تنبيهات الشيكات والعقود وحساب العمولات — " },
-    { text: "سعر الإطلاق 99 ر.ق (دفعة واحدة)", gold: true },
-    { text: " — " },
-    { text: "اضغط للطلب ←", gold: true },
-  ],
-  en: [
-    { text: "NEW: ", gold: true },
-    { text: "Qatar Real Estate CRM — Cheque & Contract Alerts + Commission Tracker — " },
-    { text: "Launch Price 99 QAR (One-Time)", gold: true },
-    { text: " — " },
-    { text: "Click to Order →", gold: true },
-  ],
-};

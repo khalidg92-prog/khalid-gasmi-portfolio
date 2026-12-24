@@ -1,37 +1,55 @@
 "use client";
 
+import Link from "next/link";
+import type { FocusEvent } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { crmAnnouncement } from "@/data/product";
+import { announcements } from "@/data/announcements";
 
-/** Copies per half of the track: enough to fill ultra-wide screens without a gap. */
+/** Even number: the track slides by exactly half its width, so the loop has no visible jump. */
 const COPIES = [0, 1, 2, 3, 4, 5];
 
+/** Keyboard users: the bar stops, and the focused link is brought into view. */
+function revealFocused(e: FocusEvent<HTMLElement>) {
+  if (e.target.matches(":focus-visible")) e.target.scrollIntoView({ inline: "center", block: "nearest" });
+}
+
 /**
- * Glowing marquee above the navbar that links to the product card.
+ * Glowing marquee above the navbar; every item is its own link.
  * It sits in the normal page flow (not fixed), so it never covers the sticky navbar.
  */
 export default function AnnouncementBar() {
   const { lang } = useLanguage();
-  const parts = crmAnnouncement[lang];
 
   return (
-    <a href="#qatar-crm" className="announce-bar">
-      <span className="sr-only">{parts.map((p) => p.text).join("")}</span>
-      <span aria-hidden className="announce-track">
-        {[0, 1].map((half) => (
-          <span key={half} className="announce-half">
-            {COPIES.map((i) => (
-              <span key={i} className="announce-item">
-                {parts.map((p) => (
-                  <span key={p.text} className={p.gold ? "text-metal-gold" : "text-white"}>
-                    {p.text}
-                  </span>
-                ))}
-              </span>
-            ))}
-          </span>
+    <nav
+      className="announce-bar"
+      aria-label={lang === "ar" ? "إعلانات" : "Announcements"}
+      onFocus={revealFocused}
+      onBlur={(e) => {
+        e.currentTarget.scrollLeft = 0;
+      }}
+    >
+      <div className="announce-track">
+        {COPIES.map((copy) => (
+          // Only the first copy is exposed to screen readers and the Tab key.
+          <div key={copy} className="announce-group" aria-hidden={copy > 0 || undefined}>
+            {announcements.map(({ href, parts }) => {
+              const content = parts[lang].map((p) => (
+                <span key={p.text} className={p.gold ? "text-metal-gold" : "text-white"}>
+                  {p.text}
+                </span>
+              ));
+              const props = { href, className: "announce-link", tabIndex: copy > 0 ? -1 : undefined };
+              return (
+                <div key={href} className="announce-item">
+                  {href.startsWith("#") ? <a {...props}>{content}</a> : <Link {...props}>{content}</Link>}
+                  <span aria-hidden className="announce-sep" />
+                </div>
+              );
+            })}
+          </div>
         ))}
-      </span>
-    </a>
+      </div>
+    </nav>
   );
 }

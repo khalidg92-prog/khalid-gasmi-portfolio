@@ -197,7 +197,15 @@ html[dir="rtl"] .lang-meter > span {
   line-height: 2.75rem;
   white-space: nowrap;
 }
-.announce-bar:focus-visible {
+.announce-link {
+  display: inline-block;
+  white-space: pre;
+}
+.announce-link:hover {
+  text-decoration: underline #f0b03e;
+  text-underline-offset: 0.35em;
+}
+.announce-link:focus-visible {
   outline: 2px solid #f0b03e;
   outline-offset: -4px;
 }
@@ -215,24 +223,35 @@ html[dir="rtl"] .lang-meter > span {
   display: flex;
   width: max-content;
   --announce-shift: -50%;
-  animation: announce-scroll 96s linear infinite;
+  animation: announce-scroll 120s linear infinite;
   will-change: transform;
 }
 /* Arabic moves left to right, so each sentence enters from its first word. */
 html[dir="rtl"] .announce-track {
   --announce-shift: 50%;
 }
-.announce-half {
+.announce-group,
+.announce-item {
   display: flex;
   flex-shrink: 0;
+  align-items: center;
 }
-.announce-item {
-  flex-shrink: 0;
-  padding-inline-end: 4rem;
-  white-space: pre;
+/* Gold diamond between links */
+.announce-sep {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: 2.25rem;
+  background: #f0b03e;
+  box-shadow: 0 0 10px rgba(240, 176, 62, 0.9);
+  transform: rotate(45deg);
 }
-.announce-bar:is(:hover, :focus-visible) .announce-track {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .announce-bar:hover .announce-track {
+    animation-play-state: paused;
+  }
+}
+.announce-bar:has(:focus-visible) .announce-track {
+  animation: none;
 }
 @keyframes announce-scroll {
   to {
@@ -245,7 +264,7 @@ html[dir="rtl"] .announce-track {
     transform: translateX(100%);
   }
 }
-/* Reduced motion: one still, fully readable sentence. */
+/* Reduced motion: the links stand still, each fully readable. */
 @media (prefers-reduced-motion: reduce) {
   .announce-track,
   .announce-bar::after {
@@ -255,16 +274,21 @@ html[dir="rtl"] .announce-track {
     width: auto;
     justify-content: center;
   }
-  .announce-half {
+  .announce-group {
     flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-block: 0.375rem;
   }
-  .announce-half + .announce-half,
-  .announce-item + .announce-item {
+  .announce-group + .announce-group,
+  .announce-sep {
     display: none;
   }
   .announce-item {
     flex-shrink: 1;
-    padding: 0.5rem 1rem;
+  }
+  .announce-link {
+    padding: 0.375rem 1rem;
     line-height: 1.6;
     text-align: center;
     white-space: pre-wrap;
