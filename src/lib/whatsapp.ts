@@ -14,6 +14,13 @@ export function serviceMessage(service: Localized<string>, lang: Lang) {
   return lang === "ar" ? `${ar}\n\n${en}` : `${en}\n\n${ar}`;
 }
 
+/** Order message for a ready-made product, in the visitor's current language. */
+export function productMessage(name: string, price: Localized<string>, lang: Lang) {
+  const ar = `مرحباً م. خاليد كاسمي، أرغب في طلب قالب:\n${name}\nسعر الإطلاق: ${price.ar}`;
+  const en = `Hello Khalid Gasmi, I'd like to order the template:\n${name}\nLaunch price: ${price.en}`;
+  return lang === "ar" ? ar : en;
+}
+
 /** Bilingual greeting for the floating button. */
 export function generalMessage(lang: Lang) {
   const ar = "مرحباً م. خاليد كاسمي، أرغب في مناقشة مشروع.";

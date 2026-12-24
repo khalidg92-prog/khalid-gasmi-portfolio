@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import ProductCard from "@/components/ProductCard";
 import TiltCard from "@/components/TiltCard";
 import { howItWorks, services } from "@/data/services";
 import { serviceMessage, whatsappLink } from "@/lib/whatsapp";
@@ -76,6 +77,8 @@ export default function Services() {
             </TiltCard>
           ))}
         </div>
+
+        <ProductCard />
 
         {/* How It Works */}
         <div id="how-it-works" className="mt-16">
