@@ -223,7 +223,7 @@ html[dir="rtl"] .lang-meter > span {
   display: flex;
   width: max-content;
   --announce-shift: -50%;
-  animation: announce-scroll 120s linear infinite;
+  animation: announce-scroll 88s linear infinite;
   will-change: transform;
 }
 /* Arabic moves left to right, so each sentence enters from its first word. */

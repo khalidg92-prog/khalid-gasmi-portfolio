@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import { announcements } from "@/data/announcements";
 
 /** Even number: the track slides by exactly half its width, so the loop has no visible jump. */
-const COPIES = [0, 1, 2, 3, 4, 5];
+const COPIES = [0, 1, 2, 3, 4, 5, 6, 7];
 
 /** Keyboard users: the bar stops, and the focused link is brought into view. */
 function revealFocused(e: FocusEvent<HTMLElement>) {
