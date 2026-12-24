@@ -181,6 +181,96 @@ html[dir="rtl"] .lang-meter > span {
   transform-origin: right center;
 }
 
+/* Announcement marquee (AnnouncementBar.tsx) */
+.announce-bar {
+  position: relative;
+  z-index: 41; /* above the navbar (z-40) so the gold glow stays visible */
+  display: block;
+  overflow: hidden;
+  background: #0e1129;
+  border-bottom: 1px solid #f0b03e;
+  box-shadow:
+    0 2px 18px rgba(240, 176, 62, 0.45),
+    inset 0 -10px 18px -12px rgba(240, 176, 62, 0.55);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 2.75rem;
+  white-space: nowrap;
+}
+.announce-bar:focus-visible {
+  outline: 2px solid #f0b03e;
+  outline-offset: -4px;
+}
+/* Light sweep across the bar */
+.announce-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(240, 176, 62, 0.2) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: announce-shimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.announce-track {
+  display: flex;
+  width: max-content;
+  --announce-shift: -50%;
+  animation: announce-scroll 96s linear infinite;
+  will-change: transform;
+}
+/* Arabic moves left to right, so each sentence enters from its first word. */
+html[dir="rtl"] .announce-track {
+  --announce-shift: 50%;
+}
+.announce-half {
+  display: flex;
+  flex-shrink: 0;
+}
+.announce-item {
+  flex-shrink: 0;
+  padding-inline-end: 4rem;
+  white-space: pre;
+}
+.announce-bar:is(:hover, :focus-visible) .announce-track {
+  animation-play-state: paused;
+}
+@keyframes announce-scroll {
+  to {
+    transform: translateX(var(--announce-shift));
+  }
+}
+@keyframes announce-shimmer {
+  60%,
+  to {
+    transform: translateX(100%);
+  }
+}
+/* Reduced motion: one still, fully readable sentence. */
+@media (prefers-reduced-motion: reduce) {
+  .announce-track,
+  .announce-bar::after {
+    animation: none !important;
+  }
+  .announce-track {
+    width: auto;
+    justify-content: center;
+  }
+  .announce-half {
+    flex-shrink: 1;
+  }
+  .announce-half + .announce-half,
+  .announce-item + .announce-item {
+    display: none;
+  }
+  .announce-item {
+    flex-shrink: 1;
+    padding: 0.5rem 1rem;
+    line-height: 1.6;
+    text-align: center;
+    white-space: pre-wrap;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

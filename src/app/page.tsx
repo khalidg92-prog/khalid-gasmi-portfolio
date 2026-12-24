@@ -1,3 +1,4 @@
+import AnnouncementBar from "@/components/AnnouncementBar";
 import Background from "@/components/Background";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -12,6 +13,7 @@ import WhatsAppFab from "@/components/WhatsAppFab";
 export default function Home() {
   return (
     <>
+      <AnnouncementBar />
       <Navbar />
       <main>
         <Hero />
