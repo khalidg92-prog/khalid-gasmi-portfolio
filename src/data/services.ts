@@ -62,6 +62,61 @@ export const services: Service[] = [
   },
 ];
 
+/** Featured offering, shown as a full-width card under the service grid. */
+export const customCrm = {
+  code: "SRV_04 // CUSTOM_CRM",
+  badge: { ar: "خدمة مميزة", en: "Featured service" },
+  title: {
+    ar: "تطوير أنظمة CRM عقارية مخصصة (مع ذكاء اصطناعي)",
+    en: "Custom Real Estate CRM Development (AI-Powered)",
+  },
+  description: {
+    ar: "نظام CRM يُبنى على طريقة عمل مكتبك العقاري في قطر: الملاك والعقارات والصفقات والشيكات والعمولات في مكان واحد، مبني بـ Next.js وSupabase.",
+    en: "A CRM built around how your real estate office in Qatar works: landlords, properties, deals, cheques and commissions in one place, built with Next.js and Supabase.",
+  },
+  features: [
+    {
+      icon: "fa-solid fa-layer-group",
+      text: { ar: "مبني خصيصًا لك بـ Next.js وSupabase", en: "Custom-built with Next.js + Supabase" },
+    },
+    {
+      icon: "fa-solid fa-ban",
+      text: { ar: "دون رسوم اشتراك SaaS شهرية", en: "No monthly SaaS fees" },
+    },
+    {
+      icon: "fa-solid fa-building-user",
+      text: { ar: "إدارة الملاك والعقارات", en: "Landlord & property management" },
+    },
+    {
+      icon: "fa-solid fa-table-columns",
+      text: { ar: "مسار صفقات تفاعلي (Pipeline) ومهام", en: "Interactive deal pipeline & tasks" },
+    },
+    {
+      icon: "fa-solid fa-money-check-dollar",
+      text: { ar: "متابعة الشيكات الآجلة والعمولات", en: "Post-dated cheque & commission tracking" },
+    },
+    {
+      icon: "fa-solid fa-bell",
+      text: { ar: "تنبيهات انتهاء العقود والبطاقة الشخصية (QID)", en: "Contract & QID expiry alerts" },
+    },
+    {
+      icon: "fa-brands fa-whatsapp",
+      text: { ar: "أتمتة واتساب بالذكاء الاصطناعي", en: "AI WhatsApp automation" },
+    },
+    {
+      icon: "fa-solid fa-mobile-screen-button",
+      text: { ar: "تطبيق PWA يُثبَّت على الهاتف والكمبيوتر", en: "Installable PWA for phone & desktop" },
+    },
+  ],
+  waName: {
+    ar: "تطوير نظام CRM عقاري مخصص (مع ذكاء اصطناعي)",
+    en: "Custom Real Estate CRM Development (AI-Powered)",
+  },
+} as const satisfies {
+  features: readonly { icon: string; text: Localized }[];
+  [key: string]: unknown;
+};
+
 export interface HowStep {
   icon: string;
   title: Localized<string>;

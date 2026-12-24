@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import SceneFallback from "@/components/SceneFallback";
 import { countByTrack, projects } from "@/data/projects";
@@ -34,7 +35,18 @@ export default function Hero() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Main copy */}
           <div id="about" className="space-y-6 lg:col-span-7">
-            <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-slate-900/90 px-4 py-2 text-xs sm:text-sm">
+            <div className="flex items-center gap-4 sm:gap-6">
+              {/* Pre-sized JPEG: served as-is (no /_next/image transformation needed). */}
+              <Image
+                src="/images/khalid-gasmi.jpg"
+                alt="Khalid Gasmi - خاليد كاسمي"
+                width={800}
+                height={800}
+                unoptimized
+                preload
+                className="size-28 shrink-0 rounded-3xl border-2 border-cyber-cyan/40 object-cover shadow-[0_0_30px_-6px_rgba(0,240,255,0.35)] sm:size-36 lg:size-40"
+              />
+              <div className="inline-flex flex-wrap items-center gap-2.5 rounded-3xl border border-white/10 bg-slate-900/90 px-4 py-2 text-xs sm:text-sm">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyber-cyan opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyber-cyan" />
@@ -42,6 +54,7 @@ export default function Hero() {
               <span className="font-bold text-amber-gold">{t.heroBadgeLocation}</span>
               <span className="text-slate-600">|</span>
               <span className="font-semibold text-cyber-cyan">{t.heroBadgeRole}</span>
+              </div>
             </div>
 
             <div className="space-y-3">

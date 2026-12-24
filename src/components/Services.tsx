@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import CustomCrmCard from "@/components/CustomCrmCard";
 import ProductCard from "@/components/ProductCard";
 import TiltCard from "@/components/TiltCard";
 import { howItWorks, services } from "@/data/services";
@@ -78,6 +79,7 @@ export default function Services() {
           ))}
         </div>
 
+        <CustomCrmCard />
         <ProductCard />
 
         {/* How It Works */}
