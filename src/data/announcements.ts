@@ -19,12 +19,12 @@ export const announcements: readonly Announcement[] = [
     parts: {
       ar: [
         { text: "جديد: ", gold: true },
-        { text: "قالب Qatar Real Estate CRM — تنبيهات الشيكات والعقود وحساب العمولات — " },
-        { text: "سعر الإطلاق 99 ر.ق ←", gold: true },
+        { text: "Qatar Real Estate CRM — " },
+        { text: "99 ر.ق ←", gold: true },
       ],
       en: [
         { text: "NEW: ", gold: true },
-        { text: "Qatar Real Estate CRM — Cheque & Contract Alerts + Commission Tracker — " },
+        { text: "Qatar Real Estate CRM — " },
         { text: "99 QAR →", gold: true },
       ],
     },
@@ -33,13 +33,13 @@ export const announcements: readonly Announcement[] = [
     href: "/madar",
     parts: {
       ar: [
-        { text: "نظام مدار التعليمي", gold: true },
-        { text: " — منصة ذكية متكاملة للمدارس والتعليم " },
+        { text: "نظام مدار", gold: true },
+        { text: " — نظام تشغيل تعليمي آمن لمدارس قطر " },
         { text: "←", gold: true },
       ],
       en: [
-        { text: "Madar Educational OS", gold: true },
-        { text: " — Smart Integrated School & Learning Platform " },
+        { text: "Madar OS", gold: true },
+        { text: " — Secure Educational OS for Qatar Schools " },
         { text: "→", gold: true },
       ],
     },
@@ -49,12 +49,12 @@ export const announcements: readonly Announcement[] = [
     parts: {
       ar: [
         { text: "لغة حمد البرمجية", gold: true },
-        { text: " — لغة برمجة عربية تعليمية وتطبيقية " },
+        { text: " — لغة عربية تعليمية وتطبيقية " },
         { text: "←", gold: true },
       ],
       en: [
-        { text: "Hamad Systems Language", gold: true },
-        { text: " — Arabic Educational & Systems Programming Language " },
+        { text: "Hamad Language", gold: true },
+        { text: " — Arabic Systems Programming " },
         { text: "→", gold: true },
       ],
     },
