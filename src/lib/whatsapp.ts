@@ -21,6 +21,13 @@ export function productMessage(name: string, price: Localized<string>, lang: Lan
   return lang === "ar" ? ar : en;
 }
 
+/** Request for one CRM package; `name` already contains both languages. */
+export function packageMessage(name: string, lang: Lang) {
+  return lang === "ar"
+    ? `مرحباً م. خاليد كاسمي، أرغب في باقة CRM التالية:\n${name}`
+    : `Hello Khalid Gasmi, I'm interested in this CRM package:\n${name}`;
+}
+
 /** Bilingual greeting for the floating button. */
 export function generalMessage(lang: Lang) {
   const ar = "مرحباً م. خاليد كاسمي، أرغب في مناقشة مشروع.";
