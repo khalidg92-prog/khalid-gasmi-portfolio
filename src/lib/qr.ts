@@ -10,7 +10,8 @@
  */
 import QRCode from "qrcode";
 
-export const PORTFOLIO_URL = "https://khalid-gasmi.vercel.app";
+/** Fixed, not read from env: the exported PNG/SVG files must always match the /qr page. */
+export const PORTFOLIO_URL = "https://gasmi-ai.com";
 /** Dark modules: near-black. */
 export const QR_DARK = "#050811";
 /** Light modules + quiet zone: matte off-white. */

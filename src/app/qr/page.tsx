@@ -15,7 +15,7 @@ import {
 
 const title = "Portfolio QR Card — KHALID GASMI | Innovation Lab";
 const description =
-  "Scan or download a genuine QR code (error correction H) for Khalid Gasmi's portfolio at khalid-gasmi.vercel.app, as a 2048×2048 PNG or an SVG.";
+  "Scan or download a genuine QR code (error correction H) for Khalid Gasmi's portfolio at gasmi-ai.com, as a 2048×2048 PNG or an SVG.";
 
 export const metadata: Metadata = {
   title,

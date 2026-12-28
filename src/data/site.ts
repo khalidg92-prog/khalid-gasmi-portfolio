@@ -1,7 +1,7 @@
-export const SITE_URL = "https://khalid-gasmi.vercel.app";
+export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://gasmi-ai.com").replace(/\/+$/, "");
 
 export const CONTACT = {
-  email: "Khalidg92@gmail.com",
+  email: "khalid@gasmi-ai.com",
   whatsappDisplay: "+974 51509966",
   whatsappNumber: "97451509966",
 } as const;
