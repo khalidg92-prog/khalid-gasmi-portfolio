@@ -1,17 +1,48 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { countByTrack, projects } from "@/data/projects";
 
 const pad = (n: number) => `${String(n).padStart(2, "0")}+`;
 
-export const alt = "Khalid Gasmi — Inventor & Full-Stack AI Architect, Doha, Qatar";
+export const alt = "KHALID GASMI | خاليد كاسمي — Inventor & Full-Stack AI Architect, Doha, Qatar";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+// Editorial palette (same as globals.css).
+const INK = "#0c0e11";
+const SURFACE = "#12151a";
+const GOLD = "#c8a96e";
+const PAPER = "#f4f3ef";
+const MUTED = "rgba(244,243,239,0.68)";
+const HAIRLINE = "rgba(255,255,255,0.10)";
+
+const AR_NAME = "خاليد كاسمي";
+
+const cairo = readFile(join(process.cwd(), "assets/fonts/Cairo-Bold.ttf"));
+const playfair = readFile(join(process.cwd(), "assets/fonts/PlayfairDisplay-SemiBold.ttf"));
+
+/**
+ * The image renderer shapes Arabic letters but does not reorder words right-to-left,
+ * so each word is its own box, laid out from the right.
+ */
+function ArabicLine({ text, fontSize, color }: { text: string; fontSize: number; color: string }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "row-reverse", gap: fontSize * 0.2, fontFamily: "Cairo", fontSize, color }}>
+      {text.split(" ").map((word) => (
+        <div key={word} style={{ display: "flex" }}>
+          {word}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default async function OpengraphImage() {
   const stats = [
-    { value: pad(projects.length), label: "Projects & R&D Studies", color: "#00F0FF" },
-    { value: pad(countByTrack("hardware")), label: "Hardware Inventions", color: "#FFB800" },
-    { value: "AI", label: "Multi-Agent Platforms", color: "#C084FC" },
+    { value: pad(projects.length), label: "Projects & R&D Studies" },
+    { value: pad(countByTrack("hardware")), label: "Hardware Inventions" },
+    { value: "AI", label: "Multi-Agent Platforms" },
   ];
 
   return new ImageResponse(
@@ -23,73 +54,96 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 72px",
-          backgroundColor: "#0A0E17",
-          backgroundImage:
-            "radial-gradient(circle at 12% 18%, rgba(0,240,255,0.18) 0%, transparent 45%), radial-gradient(circle at 88% 85%, rgba(255,184,0,0.16) 0%, transparent 45%)",
-          color: "#F3F4F6",
+          padding: "56px 72px 0",
+          backgroundColor: INK,
+          backgroundImage: "radial-gradient(ellipse 70% 60% at 50% -10%, rgba(200,169,110,0.14), transparent 70%)",
+          color: PAPER,
+          fontFamily: "Cairo",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 16,
-              border: "2px solid #00F0FF",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#00F0FF",
-              fontSize: 28,
-              fontWeight: 700,
-            }}
-          >
-            KG
+        {/* Masthead */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <div
+              style={{
+                width: 60,
+                height: 60,
+                border: `2px solid ${GOLD}`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: GOLD,
+                fontFamily: "Playfair",
+                fontSize: 26,
+              }}
+            >
+              KG
+            </div>
+            <div style={{ display: "flex", fontSize: 22, color: GOLD, letterSpacing: 4 }}>DOHA, QATAR</div>
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#FFB800", letterSpacing: 2 }}>DOHA, QATAR</div>
+          <div style={{ display: "flex", fontSize: 22, color: MUTED, letterSpacing: 1 }}>gasmi-ai.com</div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 92,
-              fontWeight: 800,
-              letterSpacing: -2,
-              backgroundImage: "linear-gradient(90deg, #00F0FF, #7DD3FC, #FFB800)",
-              backgroundClip: "text",
-              color: "transparent",
-            }}
-          >
-            KHALID GASMI
+        {/* Name + tagline */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+            <div
+              style={{
+                display: "flex",
+                flexShrink: 0,
+                whiteSpace: "nowrap",
+                fontFamily: "Playfair",
+                fontSize: 76,
+                letterSpacing: -1,
+                color: PAPER,
+              }}
+            >
+              KHALID GASMI
+            </div>
+            <div style={{ display: "flex", flexShrink: 0, width: 2, height: 64, backgroundColor: GOLD }} />
+            <ArabicLine text={AR_NAME} fontSize={68} color={GOLD} />
           </div>
-          <div style={{ display: "flex", fontSize: 36, color: "#E2E8F0", maxWidth: 980, lineHeight: 1.3 }}>
+          <div style={{ display: "flex", width: 120, height: 2, backgroundColor: GOLD }} />
+          <div style={{ display: "flex", fontSize: 32, color: MUTED, maxWidth: 1000, lineHeight: 1.35 }}>
             Inventor, Embedded Systems Engineer & Full-Stack AI Architect
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 24 }}>
-          {stats.map((s) => (
+        {/* Statistics band */}
+        <div
+          style={{
+            display: "flex",
+            margin: "0 -72px",
+            padding: "26px 72px 30px",
+            backgroundColor: SURFACE,
+            borderTop: `1px solid ${HAIRLINE}`,
+          }}
+        >
+          {stats.map((s, i) => (
             <div
               key={s.label}
               style={{
                 display: "flex",
                 flexDirection: "column",
-                padding: "18px 26px",
-                borderRadius: 20,
-                background: "rgba(15,23,42,0.8)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                borderLeft: `4px solid ${s.color}`,
+                flex: 1,
+                paddingLeft: i === 0 ? 0 : 36,
+                borderLeft: i === 0 ? "none" : `1px solid ${HAIRLINE}`,
               }}
             >
-              <div style={{ display: "flex", fontSize: 40, fontWeight: 700, color: s.color }}>{s.value}</div>
-              <div style={{ display: "flex", fontSize: 22, color: "#CBD5E1" }}>{s.label}</div>
+              {/* Cairo: lining figures (Playfair's default figures are old-style). */}
+              <div style={{ display: "flex", fontSize: 50, color: GOLD, lineHeight: 1.2 }}>{s.value}</div>
+              <div style={{ display: "flex", fontSize: 22, color: MUTED }}>{s.label}</div>
             </div>
           ))}
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: "Cairo", data: await cairo, weight: 700, style: "normal" },
+        { name: "Playfair", data: await playfair, weight: 600, style: "normal" },
+      ],
+    },
   );
 }

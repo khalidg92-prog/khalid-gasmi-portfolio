@@ -93,9 +93,9 @@ export default function ProjectsSection() {
                       : "border-transparent text-slate-400 hover:border-white/30 hover:text-paper"
                   }`}
                 >
-                  <span>
-                    {t[f.labelKey]} ({count})
-                  </span>
+                  {/* One text node: a label split around reused "(" / ")" nodes can keep the
+                      mirrored RTL glyphs after switching from Arabic to English. */}
+                  <span>{`${t[f.labelKey]} (${count})`}</span>
                 </button>
               );
             })}

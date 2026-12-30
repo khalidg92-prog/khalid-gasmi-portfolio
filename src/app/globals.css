@@ -106,7 +106,7 @@ html[dir="rtl"] .font-display {
 /* Counters, indices and statistics line up in columns. */
 .tnum,
 .tech-mono {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums; /* Playfair defaults to old-style figures */
 }
 
 .tech-mono {

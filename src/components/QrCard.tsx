@@ -231,7 +231,7 @@ export default function QrCard({ pathData, modules, dark, light, url, projectCou
                 }
               />
             ))}
-            <span className="tech-mono ms-1.5 text-[0.625rem] tracking-[0.2em] text-slate-500">SCAN_LINK // ECC-H</span>
+            <span className="tech-mono ms-1.5 text-[0.625rem] tracking-[0.2em] text-slate-400">SCAN_LINK // ECC-H</span>
           </div>
 
           <h2 className="font-heading mt-3 text-center text-lg leading-tight font-black tracking-wide text-white sm:text-xl">

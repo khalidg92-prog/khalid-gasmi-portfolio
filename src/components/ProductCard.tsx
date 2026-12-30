@@ -17,14 +17,17 @@ export default function ProductCard() {
       <div className="flex flex-col justify-center gap-4 bg-[radial-gradient(ellipse_at_center,rgba(200,169,110,0.16),transparent_70%)] p-5 sm:p-8">
         <figure>
           {/* Pre-optimized WebP: served as-is (no /_next/image transformation needed). */}
-          <Image
-            src={p.image.src}
-            alt={p.image.alt[lang]}
-            width={p.image.width}
-            height={p.image.height}
-            unoptimized
-            className="h-auto w-full rounded-xl border border-metal-gold/40 shadow-[0_24px_50px_-20px_rgba(200,169,110,0.45)]"
-          />
+          {/* Light spreadsheet screenshot: dark mat + hairline frame + slight dim so it sits calmly on charcoal. */}
+          <div className="rounded-xl border border-white/10 bg-ink p-2 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.9)]">
+            <Image
+              src={p.image.src}
+              alt={p.image.alt[lang]}
+              width={p.image.width}
+              height={p.image.height}
+              unoptimized
+              className="h-auto w-full rounded-lg brightness-[0.92]"
+            />
+          </div>
           <figcaption className="mt-3 text-center text-xs text-slate-400">{p.previewNote[lang]}</figcaption>
         </figure>
       </div>

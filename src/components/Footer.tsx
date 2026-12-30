@@ -26,7 +26,7 @@ export default function Footer({ fabSpace = false }: { fabSpace?: boolean }) {
             <i aria-hidden className="fa-solid fa-qrcode" />
             <span>{t.qrCardLink}</span>
           </Link>
-          <span className="tech-mono text-center text-slate-500">DOHA, QATAR {"//"} HARDWARE &amp; AI SYSTEMS</span>
+          <span className="tech-mono text-center text-slate-400">DOHA, QATAR {"//"} HARDWARE &amp; AI SYSTEMS</span>
         </div>
       </div>
     </footer>
