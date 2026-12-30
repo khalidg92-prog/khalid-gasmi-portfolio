@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useToast } from "@/components/providers/ToastProvider";
 import { CONTACT } from "@/data/site";
+import SectionHeading from "./SectionHeading";
 
 async function copyText(value: string) {
   try {
@@ -25,9 +26,10 @@ async function copyText(value: string) {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-[#0A0E17]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyber-cyan focus:outline-none";
+  "w-full border border-white/10 bg-ink px-4 py-3 text-sm text-paper placeholder:text-slate-500 transition-colors focus:border-accent focus:outline-none";
+const labelClass = "mb-2 block text-xs font-medium text-paper-muted";
 
-export default function Contact() {
+export default function ContactSection() {
   const { t, lang } = useLanguage();
   const toast = useToast();
   const [name, setName] = useState("");
@@ -69,54 +71,41 @@ export default function Contact() {
   const channels = [
     {
       label: t.labelEmail,
-      icon: "fa-solid fa-envelope text-lg",
-      iconBox: "bg-cyber-cyan/10 text-cyber-cyan",
+      icon: "fa-solid fa-envelope",
       href: `mailto:${CONTACT.email}`,
       display: CONTACT.email,
-      linkHover: "hover:text-cyber-cyan",
-      copyHover: "hover:bg-cyber-cyan",
       external: false,
     },
     {
       label: t.labelPhone1,
-      icon: "fa-brands fa-whatsapp text-xl",
-      iconBox: "bg-emerald-500/10 text-emerald-400",
+      icon: "fa-brands fa-whatsapp",
       href: `https://wa.me/${CONTACT.whatsappNumber}`,
       display: CONTACT.whatsappDisplay,
-      linkHover: "hover:text-emerald-400",
-      copyHover: "hover:bg-emerald-500",
       external: true,
     },
   ];
 
   return (
-    <section id="contact" className="border-t border-white/10 bg-[#070A11]/80 py-20">
+    <section id="contact" className="border-t border-white/10 bg-surface py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          {/* Direct quick-connect */}
-          <div className="space-y-6 lg:col-span-5">
-            <div>
-              <span className="tech-mono text-xs font-semibold text-cyber-cyan">{"// DIRECT_CONNECT_PROTOCOL"}</span>
-              <h2 className="mt-2 text-3xl font-black text-white sm:text-4xl">{t.contactHeading}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">{t.contactSub}</p>
-            </div>
+        <SectionHeading section="contact" kicker="// DIRECT_CONNECT_PROTOCOL" title={t.contactHeading} sub={t.contactSub} />
 
-            <ul className="glass-panel hover-lift space-y-4 rounded-3xl border-cyber-cyan/25 p-6">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Direct channels */}
+          <div className="lg:col-span-5">
+            <ul className="divide-y divide-white/10 border-y border-white/10">
               {channels.map((c) => (
-                <li
-                  key={c.display}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0A0E17]/85 p-4"
-                >
-                  <div className="flex min-w-0 items-center gap-3.5">
-                    <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${c.iconBox}`}>
-                      <i aria-hidden className={c.icon} />
-                    </div>
+                <li key={c.display} className="flex items-center justify-between gap-3 py-5">
+                  <div className="flex min-w-0 items-center gap-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center border border-accent/40 text-accent">
+                      <i aria-hidden className={`${c.icon} text-lg`} />
+                    </span>
                     <div className="min-w-0">
                       <span className="block text-xs text-slate-400">{c.label}</span>
                       <a
                         href={c.href}
                         {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className={`tech-mono block truncate text-sm text-white transition-colors ${c.linkHover}`}
+                        className="tech-mono ed-link block truncate text-sm text-paper sm:text-base"
                       >
                         {c.display}
                       </a>
@@ -126,7 +115,7 @@ export default function Contact() {
                     type="button"
                     onClick={() => onCopy(c.display)}
                     aria-label={`${t.btnCopy} ${c.display}`}
-                    className={`flex shrink-0 items-center gap-1.5 rounded-xl bg-white/5 px-3 py-2 text-xs font-bold text-slate-300 transition-all hover:text-obsidian ${c.copyHover}`}
+                    className="flex shrink-0 items-center gap-1.5 border border-white/15 px-3 py-2 text-xs font-semibold text-paper-muted transition-colors hover:border-accent hover:text-accent"
                   >
                     <i aria-hidden className="fa-regular fa-copy" />
                     <span>{t.btnCopy}</span>
@@ -137,38 +126,38 @@ export default function Contact() {
 
             <Link
               href="/qr"
-              className="glass-panel group flex items-center gap-4 rounded-3xl border border-white/10 p-5 transition-colors hover:border-cyber-cyan/50"
+              className="group mt-6 flex items-center gap-4 border border-white/10 bg-ink p-5 transition-colors hover:border-accent/50"
             >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#06b6d4]/20 via-[#10b981]/15 to-[#f59e0b]/20 text-xl text-white">
+              <span className="flex size-12 shrink-0 items-center justify-center border border-white/10 text-xl text-accent">
                 <i aria-hidden className="fa-solid fa-qrcode" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-extrabold text-white">{t.qrCardLink}</span>
+                <span className="block text-sm font-semibold text-paper">{t.qrCardLink}</span>
                 <span className="block text-xs text-slate-400">{t.qrCardSub}</span>
               </span>
               <i
                 aria-hidden
-                className="fa-solid fa-arrow-right text-slate-500 transition-colors group-hover:text-cyber-cyan rtl:rotate-180"
+                className="fa-solid fa-arrow-right text-slate-500 transition-colors group-hover:text-accent rtl:rotate-180"
               />
             </Link>
           </div>
 
           {/* Live bilingual message composer */}
-          <div className="glass-panel hover-lift rounded-3xl border border-white/10 p-6 sm:p-8 lg:col-span-7">
-            <div className="mb-6 flex items-center justify-between gap-3">
-              <div>
-                <span className="tech-mono text-xs font-semibold text-amber-gold">{"// LIVE_MESSAGE_DISPATCHER"}</span>
-                <h3 className="font-heading mt-1 text-2xl font-extrabold text-white">{t.composerHeading}</h3>
+          <div className="border border-white/10 bg-ink p-6 sm:p-8 lg:col-span-7">
+            <div className="mb-7 flex items-start justify-between gap-3 border-b border-white/10 pb-5">
+              <div className="min-w-0">
+                <span className="tech-mono block text-[11px] tracking-[0.12em] break-all text-slate-400">{"// LIVE_MESSAGE_DISPATCHER"}</span>
+                <h3 className="font-display mt-2 text-2xl font-semibold text-paper">{t.composerHeading}</h3>
               </div>
-              <span className="tech-mono shrink-0 rounded-full border border-cyber-cyan/30 bg-cyber-cyan/10 px-3 py-1 text-xs text-cyber-cyan">
+              <span className="tech-mono shrink-0 border border-accent/40 px-2.5 py-1 text-[11px] text-accent">
                 MODE: {lang.toUpperCase()}
               </span>
             </div>
 
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="input-name" className="mb-2 block text-xs font-semibold text-slate-300">
+                  <label htmlFor="input-name" className={labelClass}>
                     {t.formNameLabel}
                   </label>
                   <input
@@ -182,7 +171,7 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="input-topic" className="mb-2 block text-xs font-semibold text-slate-300">
+                  <label htmlFor="input-topic" className={labelClass}>
                     {t.formTopicLabel}
                   </label>
                   <select
@@ -201,7 +190,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <label htmlFor="input-message" className="mb-2 block text-xs font-semibold text-slate-300">
+                <label htmlFor="input-message" className={labelClass}>
                   {t.formMsgLabel}
                 </label>
                 <textarea
@@ -214,11 +203,11 @@ export default function Contact() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
                 <button
                   type="button"
                   onClick={() => send("whatsapp")}
-                  className="font-heading flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-emerald-500 to-emerald-600 px-5 py-3.5 text-sm font-extrabold text-obsidian shadow-lg shadow-emerald-500/20 transition-all hover:from-emerald-400 hover:to-emerald-500"
+                  className="font-heading flex w-full items-center justify-center gap-2 bg-accent px-5 py-3.5 text-sm font-bold text-ink transition-colors hover:bg-accent-hover"
                 >
                   <i aria-hidden className="fa-brands fa-whatsapp text-lg" />
                   <span>{t.btnSendWhatsApp}</span>
@@ -226,7 +215,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={() => send("email")}
-                  className="font-heading flex w-full items-center justify-center gap-2 rounded-xl border border-cyber-cyan/40 bg-cyber-cyan/15 px-5 py-3.5 text-sm font-extrabold text-cyber-cyan transition-all hover:bg-cyber-cyan hover:text-obsidian"
+                  className="font-heading flex w-full items-center justify-center gap-2 border border-white/20 px-5 py-3.5 text-sm font-semibold text-paper transition-colors hover:border-accent hover:text-accent"
                 >
                   <i aria-hidden className="fa-solid fa-envelope" />
                   <span>{t.btnSendEmail}</span>

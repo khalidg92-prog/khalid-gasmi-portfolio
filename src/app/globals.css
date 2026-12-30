@@ -1,18 +1,55 @@
 @import "tailwindcss";
 
+/*
+ * Editorial design system (charcoal / editorial gold / ivory).
+ * The legacy token names (obsidian, cyber-cyan, amber-gold, midnight, metal-gold, slate-*) are kept
+ * and re-pointed at the new palette, so every page and component follows it without content edits.
+ */
 @theme static {
-  --color-obsidian: #0a0e17;
-  --color-slate-card: #111827;
-  --color-cyber-cyan: #00f0ff;
-  --color-amber-gold: #ffb800;
-  /* Services / CTA brand palette */
-  --color-midnight: #0e1129;
-  --color-metal-gold: #f0b03e;
+  /* New tokens */
+  --color-ink: #0c0e11; /* page background: deep charcoal */
+  --color-surface: #12151a; /* cards & secondary sections */
+  --color-surface-2: #171b21;
+  --color-accent: #c8a96e; /* editorial gold */
+  --color-accent-hover: #d8bc84;
+  --color-paper: #f4f3ef; /* primary text */
+  --color-paper-muted: rgba(244, 243, 239, 0.68); /* secondary text */
+
+  /* Legacy names → new palette */
+  --color-obsidian: #0c0e11;
+  --color-slate-card: #12151a;
+  --color-cyber-cyan: #c8a96e;
+  --color-amber-gold: #d8bc84;
+  --color-midnight: #12151a;
+  --color-metal-gold: #c8a96e;
+  --color-white: #f4f3ef;
+
+  /* Neutral greys warmed toward ivory-on-charcoal (opaque, so opacity modifiers keep working). */
+  --color-slate-200: #d1d1ce;
+  --color-slate-300: #aeaeab; /* ≈ paper at 68% on ink */
+  --color-slate-400: #8d8d8a;
+  --color-slate-500: #6f6f6d;
+  --color-slate-600: #545553;
+  --color-slate-700: #2b2e34;
+  --color-slate-800: #1b1e24;
+  --color-slate-900: #12151a;
+  --color-slate-950: #0c0e11;
+
+  /* Future R&D track: muted champagne-stone instead of neon purple. */
+  --color-purple-300: #e2dccd;
+  --color-purple-400: #cbc3ae;
+  --color-purple-500: #9c937c;
+
+  /* Tighter, editorial corners. */
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.875rem;
 
   /* next/font exposes --nf-* variables on <html> (see layout.tsx). */
   --font-cairo: var(--nf-cairo), "Cairo", sans-serif;
   --font-arabic: var(--nf-plex-arabic), "IBM Plex Sans Arabic", sans-serif;
   --font-space: var(--nf-space-grotesk), "Space Grotesk", sans-serif;
+  --font-serif: var(--nf-playfair), "Playfair Display", Georgia, serif;
   --font-mono: var(--nf-jetbrains-mono), "JetBrains Mono", monospace;
 
   --animate-meter: meter-fill 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -28,9 +65,9 @@
 }
 
 :root {
-  --bg-obsidian: #0a0e17;
-  --accent-cyan: #00f0ff;
-  --accent-amber: #ffb800;
+  --bg-obsidian: #0c0e11;
+  --accent-cyan: #c8a96e;
+  --accent-amber: #d8bc84;
   color-scheme: dark;
 }
 
@@ -41,8 +78,9 @@ html {
 
 body {
   background-color: var(--bg-obsidian);
-  color: #f3f4f6;
+  color: #f4f3ef;
   overflow-x: hidden;
+  font-variant-numeric: lining-nums;
 }
 
 /* Typography per direction — Arabic: IBM Plex Sans Arabic + Cairo headings; English: Space Grotesk. */
@@ -53,8 +91,22 @@ html[dir="rtl"] :is(h1, h2, h3, .font-heading) {
   font-family: var(--font-cairo);
 }
 html[dir="ltr"] body,
-html[dir="ltr"] :is(h1, h2, h3, .font-heading) {
+html[dir="ltr"] :is(h3, .font-heading) {
   font-family: var(--font-space);
+}
+/* Editorial display headings: serif in English, Cairo in Arabic. */
+html[dir="ltr"] :is(h1, h2, .font-display) {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+html[dir="rtl"] .font-display {
+  font-family: var(--font-cairo);
+}
+
+/* Counters, indices and statistics line up in columns. */
+.tnum,
+.tech-mono {
+  font-variant-numeric: tabular-nums;
 }
 
 .tech-mono {
@@ -63,54 +115,53 @@ html[dir="ltr"] :is(h1, h2, h3, .font-heading) {
   font-family: var(--font-mono);
 }
 
-/* Subtle futuristic circuit grid background */
+/* Page background: flat charcoal with a faint warm light from the top (no grid). */
 .circuit-grid {
-  background-color: #0a0e17;
-  background-image:
-    radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(255, 184, 0, 0.07) 0%, transparent 42%),
-    linear-gradient(to right, rgba(0, 240, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    100% 100%,
-    42px 42px,
-    42px 42px;
+  background-color: #0c0e11;
+  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200, 169, 110, 0.07), transparent 70%);
+  background-repeat: no-repeat;
 }
 
-/* Glassmorphism cards */
+/* Editorial surfaces (class name kept from the glass design so every component picks it up). */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #12151a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .glass-panel.hover-lift:hover {
-  border-color: rgba(0, 240, 255, 0.42);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px -12px rgba(0, 240, 255, 0.16);
+  border-color: rgba(200, 169, 110, 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.9);
 }
-.glass-panel.hover-lift.amber-hover:hover {
-  border-color: rgba(255, 184, 0, 0.48);
-  box-shadow: 0 16px 36px -12px rgba(255, 184, 0, 0.18);
+.glass-panel.hover-lift.amber-hover:hover,
+.glass-panel.hover-lift.gold-hover:hover {
+  border-color: rgba(216, 188, 132, 0.5);
 }
 .glass-panel.hover-lift.emerald-hover:hover {
-  border-color: rgba(52, 211, 153, 0.45);
-  box-shadow: 0 16px 36px -12px rgba(52, 211, 153, 0.18);
+  border-color: rgba(52, 211, 153, 0.4);
 }
-.glass-panel.hover-lift.gold-hover:hover {
-  border-color: rgba(240, 176, 62, 0.5);
-  box-shadow: 0 16px 36px -12px rgba(240, 176, 62, 0.2);
-}
-/* Navy glass variant for the Services section (overrides the slate .glass-panel fill). */
+/* Services variant: same surface, a warmer hairline. */
 .glass-panel.glass-navy {
-  background: rgba(14, 17, 41, 0.72);
-  border-color: rgba(240, 176, 62, 0.16);
+  background: #0c0e11;
+  border-color: rgba(200, 169, 110, 0.18);
 }
 .glass-panel.hover-lift.purple-hover:hover {
-  border-color: rgba(192, 132, 252, 0.45);
-  box-shadow: 0 16px 36px -12px rgba(192, 132, 252, 0.18);
+  border-color: rgba(203, 195, 174, 0.45);
+}
+
+/* Editorial link underline that draws in from the reading start. */
+.ed-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat;
+  background-size: 0% 1px;
+  background-position: left bottom;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+html[dir="rtl"] .ed-link {
+  background-position: right bottom;
+}
+.ed-link:hover,
+.ed-link:focus-visible {
+  background-size: 100% 1px;
 }
 
 /* 3D tilt cards (TiltCard.tsx): Framer Motion owns `transform`, so keep CSS transitions off it. */
@@ -187,11 +238,8 @@ html[dir="rtl"] .lang-meter > span {
   z-index: 41; /* above the navbar (z-40) so the gold glow stays visible */
   display: block;
   overflow: hidden;
-  background: #0e1129;
-  border-bottom: 1px solid #f0b03e;
-  box-shadow:
-    0 2px 18px rgba(240, 176, 62, 0.45),
-    inset 0 -10px 18px -12px rgba(240, 176, 62, 0.55);
+  background: #12151a;
+  border-bottom: 1px solid rgba(200, 169, 110, 0.55);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 2.75rem;
@@ -206,11 +254,11 @@ html[dir="rtl"] .lang-meter > span {
   unicode-bidi: isolate;
 }
 .announce-link:hover {
-  text-decoration: underline #f0b03e;
+  text-decoration: underline #c8a96e;
   text-underline-offset: 0.35em;
 }
 .announce-link:focus-visible {
-  outline: 2px solid #f0b03e;
+  outline: 2px solid #c8a96e;
   outline-offset: -4px;
 }
 /* Light sweep across the bar */
@@ -218,7 +266,7 @@ html[dir="rtl"] .lang-meter > span {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 40%, rgba(240, 176, 62, 0.2) 50%, transparent 60%);
+  background: linear-gradient(105deg, transparent 40%, rgba(200, 169, 110, 0.12) 50%, transparent 60%);
   transform: translateX(-100%);
   animation: announce-shimmer 6s ease-in-out infinite;
   pointer-events: none;
@@ -245,8 +293,7 @@ html[dir="rtl"] .announce-track {
   width: 0.5rem;
   height: 0.5rem;
   margin-inline: 2.25rem;
-  background: #f0b03e;
-  box-shadow: 0 0 10px rgba(240, 176, 62, 0.9);
+  background: #c8a96e;
   transform: rotate(45deg);
 }
 @media (hover: hover) {
@@ -304,14 +351,14 @@ html[dir="rtl"] .announce-track {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0e17;
+  background: #0c0e11;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #2b2e34;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00f0ff;
+  background: #c8a96e;
 }
 
 /* Modal transitions */
@@ -341,5 +388,30 @@ html[dir="rtl"] .announce-track {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Editorial reveal: headings rise in as they enter the viewport.
+ * Pure CSS scroll-driven animation: content is always rendered (no JS gate); browsers without
+ * support, and visitors who prefer reduced motion, simply see it in place.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

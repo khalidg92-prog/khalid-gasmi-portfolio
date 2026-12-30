@@ -18,6 +18,9 @@ const ar = {
   howHeading: "كيف نبدأ",
   fabLabel: "واتساب",
   fabAria: "تواصل عبر واتساب على الرقم +974 51509966",
+  heroIndexHeading: "فهرس سريع لأبرز الأنظمة",
+  pillarsHeading: "مساران هندسيان متكاملان",
+  projectsUnit: "مشاريع",
 
   heroBadgeLocation: "الدوحة، قطر",
   heroBadgeRole: "مختبر البحث والتطوير والأنظمة الذكية",
@@ -122,6 +125,9 @@ const en: UIStrings = {
   howHeading: "How It Works",
   fabLabel: "WhatsApp",
   fabAria: "Chat on WhatsApp at +974 51509966",
+  heroIndexHeading: "Quick Index — Key Systems",
+  pillarsHeading: "Two Integrated Engineering Tracks",
+  projectsUnit: "projects",
 
   heroBadgeLocation: "Doha, Qatar",
   heroBadgeRole: "R&D Lab & Intelligent Systems Architecture",

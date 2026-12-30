@@ -19,7 +19,7 @@ export default function CrmPackages() {
             <article
               key={p.id}
               className={`glass-panel glass-navy relative flex flex-col rounded-3xl p-7 ${
-                p.badge ? "border-cyber-cyan/60! shadow-[0_0_36px_-10px_rgba(0,240,255,0.4)]" : ""
+                p.badge ? "border-cyber-cyan/60! shadow-[0_0_36px_-10px_rgba(200,169,110,0.4)]" : ""
               }`}
             >
               {p.badge && (

@@ -7,11 +7,11 @@ export type GlowColor = "cyan" | "amber" | "emerald" | "purple" | "gold";
 
 /** RGB triplets consumed by the .tilt-card glow CSS (globals.css). */
 const GLOW_RGB: Record<GlowColor, string> = {
-  cyan: "6, 182, 212",
-  amber: "245, 158, 11",
+  cyan: "200, 169, 110",
+  amber: "216, 188, 132",
   emerald: "16, 185, 129",
-  purple: "192, 132, 252",
-  gold: "240, 176, 62",
+  purple: "203, 195, 174",
+  gold: "200, 169, 110",
 };
 
 const ELEMENTS = { div: motion.div, article: motion.article, li: motion.li } as const;

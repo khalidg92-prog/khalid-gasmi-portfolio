@@ -48,7 +48,7 @@ function Phone({ shot, sizes, className = "" }: { shot: ProjectImage; sizes: str
       className={`relative shrink-0 rounded-[1.6rem] border border-white/15 bg-[#05070c] p-1.5 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.9)] ${className}`}
     >
       <div className="absolute left-1/2 top-2.5 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-black/70" />
-      <div className="relative aspect-[720/1303] overflow-hidden rounded-[1.2rem] bg-[#0A0E17]">
+      <div className="relative aspect-[720/1303] overflow-hidden rounded-[1.2rem] bg-[#0c0e11]">
         {/* Pre-optimized 720px WebP files: served as-is (no /_next/image transformation needed). */}
         <Image src={shot.src} alt={shot.alt[lang]} fill sizes={sizes} unoptimized className="object-cover" />
       </div>
@@ -59,7 +59,7 @@ function Phone({ shot, sizes, className = "" }: { shot: ProjectImage; sizes: str
 /** Card header: app icon plus two overlapping phones on the 16:9 dark stage. */
 export function AppCardPreview({ screens, icon }: { screens: ProjectImage[]; icon?: string }) {
   return (
-    <div className="absolute inset-0 flex items-start justify-center gap-4 bg-[radial-gradient(ellipse_at_top,rgba(0,240,255,0.16),transparent_65%)] px-4 pt-6">
+    <div className="absolute inset-0 flex items-start justify-center gap-4 bg-[radial-gradient(ellipse_at_top,rgba(200,169,110,0.16),transparent_65%)] px-4 pt-6">
       {icon && (
         <Image
           src={icon}

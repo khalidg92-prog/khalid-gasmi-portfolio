@@ -30,7 +30,7 @@ export default function CustomCrmCard() {
           href={whatsappLink(serviceMessage(c.waName, lang))}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-heading mt-8 flex items-center justify-center gap-2.5 rounded-xl bg-metal-gold px-4 py-3.5 text-base font-extrabold text-midnight transition-all duration-300 hover:bg-[#ffc75f] hover:shadow-[0_10px_28px_-10px_rgba(240,176,62,0.7)] lg:mt-auto"
+          className="font-heading mt-8 flex items-center justify-center gap-2.5 rounded-xl bg-metal-gold px-4 py-3.5 text-base font-extrabold text-midnight transition-all duration-300 hover:bg-[#ffc75f] hover:shadow-[0_10px_28px_-10px_rgba(200,169,110,0.7)] lg:mt-auto"
         >
           <i aria-hidden className="fa-brands fa-whatsapp text-xl" />
           <span>{t.serviceCta}</span>

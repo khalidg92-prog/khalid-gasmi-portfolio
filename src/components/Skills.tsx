@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import SectionHeading from "@/components/taameer/SectionHeading";
 import TiltCard, { type GlowColor } from "@/components/TiltCard";
 import { skillTracks, type SkillAccent, type SkillTrack } from "@/data/skills";
 
@@ -59,15 +60,9 @@ export default function Skills() {
   const [hardware, software, security] = skillTracks;
 
   return (
-    <section id="skills" className="border-t border-white/10 bg-[#070A11]/75 py-20">
+    <section id="skills" className="py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-14 max-w-3xl text-center">
-          <span className="tech-mono mb-2 block text-xs font-semibold tracking-widest text-cyber-cyan uppercase">
-            {"// DUAL_DOMAIN_CAPABILITIES"}
-          </span>
-          <h2 className="text-3xl font-black text-white sm:text-4xl">{t.skillsHeading}</h2>
-          <p className="mt-3 text-sm text-slate-400 sm:text-base">{t.skillsSub}</p>
-        </div>
+        <SectionHeading section="skills" kicker="// DUAL_DOMAIN_CAPABILITIES" title={t.skillsHeading} sub={t.skillsSub} />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Tracks 01 & 02: technical stacks (always LTR, monospace) */}
@@ -85,7 +80,7 @@ export default function Skills() {
                   {track.items.map((item) => (
                     <li
                       key={typeof item.label === "string" ? item.label : item.label.en}
-                      className={`flex items-center gap-3 rounded-xl border bg-[#0A0E17]/80 p-3 ${a.itemBorder} ${
+                      className={`flex items-center gap-3 rounded-xl border bg-[#0c0e11]/80 p-3 ${a.itemBorder} ${
                         item.wide ? "sm:col-span-2" : ""
                       }`}
                     >
@@ -114,7 +109,7 @@ export default function Skills() {
                 {security.items.map((item) => (
                   <li
                     key={typeof item.label === "string" ? item.label : item.label.en}
-                    className={`flex items-center gap-3 rounded-xl border bg-[#0A0E17]/80 p-4 ${ACCENT.emerald.itemBorder}`}
+                    className={`flex items-center gap-3 rounded-xl border bg-[#0c0e11]/80 p-4 ${ACCENT.emerald.itemBorder}`}
                   >
                     <i aria-hidden className={`${item.icon} text-sm ${ACCENT.emerald.text}`} />
                     <span className="text-sm font-semibold text-slate-200">

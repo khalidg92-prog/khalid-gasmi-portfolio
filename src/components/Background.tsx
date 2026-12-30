@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import SectionHeading from "@/components/taameer/SectionHeading";
 import { education, languages, volunteering } from "@/data/background";
 
 function useInView<T extends Element>() {
@@ -35,15 +36,9 @@ export default function Background() {
   const [langListRef, barsVisible] = useInView<HTMLUListElement>();
 
   return (
-    <section id="background" className="relative border-t border-white/10 py-20">
+    <section id="background" className="relative py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-14 max-w-3xl text-center">
-          <span className="tech-mono mb-2 block text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-            {"// ACADEMIC_LINGUISTIC_AND_SERVICE_PROFILE"}
-          </span>
-          <h2 className="text-3xl font-black text-white sm:text-4xl">{t.backgroundHeading}</h2>
-          <p className="mt-3 text-sm text-slate-400 sm:text-base">{t.backgroundSub}</p>
-        </div>
+        <SectionHeading section="background" kicker="// ACADEMIC_LINGUISTIC_AND_SERVICE_PROFILE" title={t.backgroundHeading} sub={t.backgroundSub} />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Education */}
@@ -58,7 +53,7 @@ export default function Background() {
               {education.map((e) => (
                 <li
                   key={e.tag}
-                  className="flex items-start gap-4 rounded-2xl border border-amber-gold/20 bg-[#0A0E17]/80 p-4"
+                  className="flex items-start gap-4 rounded-2xl border border-amber-gold/20 bg-[#0c0e11]/80 p-4"
                 >
                   <span className="tech-mono shrink-0 rounded-lg border border-amber-gold/30 bg-amber-gold/10 px-2.5 py-1 text-xs font-bold text-amber-gold">
                     {e.tag}
@@ -79,7 +74,7 @@ export default function Background() {
             </div>
             <ul ref={langListRef} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {languages.map((l) => (
-                <li key={l.name.en} className="rounded-2xl border border-cyber-cyan/20 bg-[#0A0E17]/80 p-4">
+                <li key={l.name.en} className="rounded-2xl border border-cyber-cyan/20 bg-[#0c0e11]/80 p-4">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <span className="text-base font-bold text-white">{l.name[lang]}</span>
                     <span
@@ -126,7 +121,7 @@ export default function Background() {
               {volunteering.map((v) => (
                 <li
                   key={v.code}
-                  className="flex items-start gap-4 rounded-2xl border border-emerald-400/20 bg-[#0A0E17]/80 p-5"
+                  className="flex items-start gap-4 rounded-2xl border border-emerald-400/20 bg-[#0c0e11]/80 p-5"
                 >
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${VOL_TONE[v.tone].box}`}

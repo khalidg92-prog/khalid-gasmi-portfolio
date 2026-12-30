@@ -126,7 +126,7 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
                   href={project.liveUrl ?? project.image.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block overflow-hidden rounded-2xl border border-white/10 bg-[#0A0E17]"
+                  className="block overflow-hidden rounded-2xl border border-white/10 bg-[#0c0e11]"
                 >
                   <Image
                     src={project.image.src}
@@ -140,7 +140,7 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
               </figure>
             )}
 
-            <div className="space-y-2 rounded-2xl border border-white/10 bg-[#0A0E17]/85 p-5">
+            <div className="space-y-2 rounded-2xl border border-white/10 bg-[#0c0e11]/85 p-5">
               <h4 className={`flex items-center gap-2 text-sm font-bold ${s.text}`}>
                 <i aria-hidden className="fa-solid fa-diagram-project" />
                 <span>{t.modalArchTitle}</span>
@@ -169,7 +169,7 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className={`tech-mono rounded-xl border bg-[#0A0E17] px-3 py-1.5 text-xs text-slate-100 ${s.stackBorder}`}
+                    className={`tech-mono rounded-xl border bg-[#0c0e11] px-3 py-1.5 text-xs text-slate-100 ${s.stackBorder}`}
                   >
                     {tech}
                   </li>
@@ -194,7 +194,7 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-heading flex items-center gap-2 rounded-xl bg-linear-to-r from-cyber-cyan to-sky-400 px-6 py-3 text-sm font-extrabold text-obsidian shadow-[0_10px_30px_-8px_rgba(0,240,255,0.45)] transition-all hover:brightness-110"
+                    className="font-heading flex items-center gap-2 rounded-xl bg-linear-to-r from-cyber-cyan to-sky-400 px-6 py-3 text-sm font-extrabold text-obsidian shadow-[0_10px_30px_-8px_rgba(200,169,110,0.45)] transition-all hover:brightness-110"
                   >
                     <i aria-hidden className="fa-solid fa-arrow-up-right-from-square" />
                     <span>{t.modalLive}</span>

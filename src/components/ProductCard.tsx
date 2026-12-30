@@ -14,7 +14,7 @@ export default function ProductCard() {
       id="qatar-crm"
       className="glass-panel glass-navy mt-8 grid grid-cols-1 overflow-hidden rounded-3xl border-t-4! border-t-metal-gold! lg:grid-cols-2"
     >
-      <div className="flex flex-col justify-center gap-4 bg-[radial-gradient(ellipse_at_center,rgba(240,176,62,0.16),transparent_70%)] p-5 sm:p-8">
+      <div className="flex flex-col justify-center gap-4 bg-[radial-gradient(ellipse_at_center,rgba(200,169,110,0.16),transparent_70%)] p-5 sm:p-8">
         <figure>
           {/* Pre-optimized WebP: served as-is (no /_next/image transformation needed). */}
           <Image
@@ -23,7 +23,7 @@ export default function ProductCard() {
             width={p.image.width}
             height={p.image.height}
             unoptimized
-            className="h-auto w-full rounded-xl border border-metal-gold/40 shadow-[0_24px_50px_-20px_rgba(240,176,62,0.45)]"
+            className="h-auto w-full rounded-xl border border-metal-gold/40 shadow-[0_24px_50px_-20px_rgba(200,169,110,0.45)]"
           />
           <figcaption className="mt-3 text-center text-xs text-slate-400">{p.previewNote[lang]}</figcaption>
         </figure>
@@ -70,7 +70,7 @@ export default function ProductCard() {
             href={whatsappLink(productMessage(p.name, p.price, lang))}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-heading mt-5 flex items-center justify-center gap-2.5 rounded-xl bg-metal-gold px-4 py-3.5 text-base font-extrabold text-midnight transition-all duration-300 hover:bg-[#ffc75f] hover:shadow-[0_10px_28px_-10px_rgba(240,176,62,0.7)]"
+            className="font-heading mt-5 flex items-center justify-center gap-2.5 rounded-xl bg-metal-gold px-4 py-3.5 text-base font-extrabold text-midnight transition-all duration-300 hover:bg-[#ffc75f] hover:shadow-[0_10px_28px_-10px_rgba(200,169,110,0.7)]"
           >
             <i aria-hidden className="fa-brands fa-whatsapp text-xl" />
             <span>{p.cta[lang]}</span>

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Cairo, IBM_Plex_Sans_Arabic, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Cairo, IBM_Plex_Sans_Arabic, JetBrains_Mono, Playfair_Display, Space_Grotesk } from "next/font/google";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
@@ -18,6 +18,8 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 });
 const spaceGrotesk = Space_Grotesk({ variable: "--nf-space-grotesk", subsets: ["latin"], display: "swap" });
 const jetbrainsMono = JetBrains_Mono({ variable: "--nf-jetbrains-mono", subsets: ["latin"], display: "swap" });
+// English display headings (editorial serif).
+const playfair = Playfair_Display({ variable: "--nf-playfair", subsets: ["latin"], display: "swap" });
 
 const title = "KHALID GASMI | خاليد كاسمي — Inventor & Full-Stack AI Architect";
 const description =
@@ -69,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0E17",
+  themeColor: "#0c0e11",
   colorScheme: "dark",
 };
 
@@ -92,12 +94,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ar"
       dir="rtl"
       suppressHydrationWarning
-      className={`${cairo.variable} ${plexArabic.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${cairo.variable} ${plexArabic.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${playfair.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
       </head>
-      <body className="circuit-grid antialiased selection:bg-cyber-cyan selection:text-obsidian">
+      <body className="circuit-grid antialiased selection:bg-accent selection:text-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}

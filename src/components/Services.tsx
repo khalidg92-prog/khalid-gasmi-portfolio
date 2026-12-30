@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import SectionHeading from "@/components/taameer/SectionHeading";
 import CrmDemoVideo from "@/components/CrmDemoVideo";
 import CrmPackages from "@/components/CrmPackages";
 import CustomCrmCard from "@/components/CustomCrmCard";
@@ -15,22 +16,16 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden border-t border-metal-gold/15 bg-midnight py-20"
+      className="relative overflow-hidden border-y border-white/10 bg-surface py-20 lg:py-28"
     >
       {/* Soft gold/navy ambience */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(240,176,62,0.10),transparent_45%),radial-gradient(circle_at_85%_100%,rgba(240,176,62,0.07),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(200,169,110,0.10),transparent_45%),radial-gradient(circle_at_85%_100%,rgba(200,169,110,0.07),transparent_45%)]"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-14 max-w-3xl text-center">
-          <span className="tech-mono mb-2 block text-xs font-semibold tracking-widest text-metal-gold uppercase">
-            {"// SERVICES_FOR_CLIENTS"}
-          </span>
-          <h2 className="text-3xl font-black text-white sm:text-4xl">{t.servicesHeading}</h2>
-          <p className="mt-3 text-sm text-slate-300 sm:text-base">{t.servicesSub}</p>
-        </div>
+        <SectionHeading section="services" kicker="// SERVICES_FOR_CLIENTS" title={t.servicesHeading} sub={t.servicesSub} />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {services.map((s) => (
@@ -68,7 +63,7 @@ export default function Services() {
                 href={whatsappLink(serviceMessage(s.waName, lang))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/cta font-heading mt-auto flex items-center justify-center gap-2.5 rounded-xl border border-metal-gold/45 bg-metal-gold/10 px-4 py-3 text-sm font-extrabold text-metal-gold transition-all duration-300 hover:bg-metal-gold hover:text-midnight hover:shadow-[0_10px_28px_-10px_rgba(240,176,62,0.7)]"
+                className="group/cta font-heading mt-auto flex items-center justify-center gap-2.5 rounded-xl border border-metal-gold/45 bg-metal-gold/10 px-4 py-3 text-sm font-extrabold text-metal-gold transition-all duration-300 hover:bg-metal-gold hover:text-midnight hover:shadow-[0_10px_28px_-10px_rgba(200,169,110,0.7)]"
               >
                 <i aria-hidden className="fa-brands fa-whatsapp text-lg" />
                 <span>{t.serviceCta}</span>
@@ -98,7 +93,7 @@ export default function Services() {
                 className="glass-panel glass-navy hover-lift gold-hover relative flex items-start gap-4 rounded-2xl p-5 sm:p-6"
               >
                 <div className="relative shrink-0">
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-linear-to-br from-metal-gold to-[#c98a1c] text-lg text-midnight shadow-[0_8px_20px_-8px_rgba(240,176,62,0.7)]">
+                  <div className="flex size-12 items-center justify-center rounded-xl bg-linear-to-br from-metal-gold to-[#a88a52] text-lg text-midnight shadow-[0_8px_20px_-8px_rgba(200,169,110,0.7)]">
                     <i aria-hidden className={step.icon} />
                   </div>
                   <span className="tech-mono absolute -end-2 -top-2 flex size-6 items-center justify-center rounded-full border border-metal-gold/60 bg-midnight text-[0.625rem] font-bold text-metal-gold">

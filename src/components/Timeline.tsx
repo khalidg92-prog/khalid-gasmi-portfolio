@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import SectionHeading from "@/components/taameer/SectionHeading";
 import { timeline, type TimelinePhase } from "@/data/timeline";
 
 const TONE: Record<TimelinePhase["tone"], { card: string; pill: string }> = {
@@ -26,15 +27,9 @@ export default function Timeline() {
   const { t, lang } = useLanguage();
 
   return (
-    <section id="timeline" className="relative overflow-hidden border-t border-white/10 bg-[#060911]/90 py-20">
+    <section id="timeline" className="relative overflow-hidden border-y border-white/10 bg-surface py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-14 max-w-3xl text-center">
-          <span className="tech-mono mb-2 block text-xs font-semibold tracking-widest text-purple-400 uppercase">
-            {"// ENGINEERING_EVOLUTION_TIMELINE"}
-          </span>
-          <h2 className="text-3xl font-black text-white sm:text-4xl">{t.timelineHeading}</h2>
-          <p className="mt-3 text-sm text-slate-400 sm:text-base">{t.timelineSub}</p>
-        </div>
+        <SectionHeading section="timeline" kicker="// ENGINEERING_EVOLUTION_TIMELINE" title={t.timelineHeading} sub={t.timelineSub} />
 
         <ol className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {timeline.map((phase) => {
